@@ -538,7 +538,7 @@ function preset(styleId, dose, water, methodName) {
     return [
       { t: '0:00', label: 'Add the coffee, then pour all the water in one go.', water: g(water), pour: 10 },
       { t: '0:15', label: 'Insert the plunger just enough to seal, then leave it alone.', water: 0 },
-      { t: '2:00', label: 'Remove the plunger and swirl gently to settle the bed.', water: 0 },
+      { t: '2:00', label: 'Swirl gently with the plunger in place, then wait 30 seconds.', water: 0 },
       { t: '2:30', label: 'Press slowly and evenly — about 30 seconds.', water: 0 }
     ];
   }
@@ -1166,7 +1166,7 @@ var TRANSLATIONS = {
     'Pour {n} — the last 60% builds strength.': 'Despejo {n} — os últimos 60% constroem a intensidade.',
     'Add the coffee, then pour all the water in one go.': 'Adicione o café e despeje toda a água de uma vez.',
     'Insert the plunger just enough to seal, then leave it alone.': 'Encaixe o êmbolo só o suficiente para vedar e deixe quieto.',
-    'Remove the plunger and swirl gently to settle the bed.': 'Retire o êmbolo e gire suavemente para assentar o leito.',
+    'Swirl gently with the plunger in place, then wait 30 seconds.': 'Gire suavemente com o êmbolo no lugar e espere 30 segundos.',
     'Press slowly and evenly — about 30 seconds.': 'Pressione devagar e por igual — cerca de 30 segundos.',
     'Pull the shot.': 'Extraia o shot.',
     'Get set up.': 'Prepare tudo.',
