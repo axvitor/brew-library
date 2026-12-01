@@ -963,7 +963,6 @@ var TRANSLATIONS = {
     'Edit': 'Editar',
     'More actions': 'Mais ações',
     'Duplicate': 'Duplicar',
-    'Delete recipe…': 'Excluir receita…',
     'Delete recipe': 'Excluir receita',
     'Delete': 'Excluir',
     // --- forms ---
@@ -1196,6 +1195,7 @@ var TRANSLATIONS = {
     // --- messages ---
     'Recipe saved.': 'Receita salva.',
     'Recipe deleted.': 'Receita excluída.',
+    'Undo': 'Desfazer',
     'Duplicated — edit away.': 'Duplicada — pode editar.',
     'Pick a coffee first.': 'Escolha um café primeiro.',
     'Pick a brewing method.': 'Escolha um método de preparo.',
@@ -1376,12 +1376,27 @@ function titleOf(r) {
   var c = findIn('coffee', r.coffeeId);
   return c ? c.name : 'Untitled recipe';
 }
-function toast(msg) {
+/* One short sentence at the foot of the screen. With an action (Undo) it
+   carries a button and stays a little longer, long enough to reach it. */
+function toast(msg, action) {
   var el = document.getElementById('toast');
   el.textContent = msg;
+  el.classList.toggle('has-action', !!action);
+  if (action) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-action';
+    b.textContent = action.label;
+    b.addEventListener('click', function () {
+      el.hidden = true;
+      clearTimeout(toast._t);
+      action.run();
+    });
+    el.appendChild(b);
+  }
   el.hidden = false;
   clearTimeout(toast._t);
-  toast._t = setTimeout(function () { el.hidden = true; }, 2600);
+  toast._t = setTimeout(function () { el.hidden = true; }, action ? 6000 : 2600);
 }
 // Cupform v3 marks a favourite with a bookmark, not a star — the star is
 // reserved for nothing, and beans do the rating. bookmark-check is the
@@ -1451,6 +1466,7 @@ var ICON = {
   more: '<svg viewBox="0 0 24 24" class="ico ico-fill"><circle cx="5" cy="12" r="1.6"/>' +
     '<circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   check: '<svg viewBox="0 0 24 24" class="ico"><path d="M20 6L9 17l-5-5"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
   // Lucide coffee / store / cog / filter / book-open — the lead glyph in
   // each filter's combobox names what that field searches, rather than
   // repeating the magnifier five times across one bar.
@@ -4306,7 +4322,7 @@ function renderDetail(id, keepScroll) {
           '<button data-action="edit" data-id="' + esc(r.id) + '">' + esc(t('Edit')) + '</button>' +
           '<button data-action="duplicate" data-id="' + esc(r.id) + '">' + esc(t('Duplicate')) + '</button>' +
           '<div class="menu-sep"></div>' +
-          '<button class="danger" data-action="delete" data-id="' + esc(r.id) + '">' + esc(t('Delete recipe…')) + '</button>' +
+          '<button class="danger" data-action="delete" data-id="' + esc(r.id) + '">' + esc(t('Delete recipe')) + '</button>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -6803,20 +6819,71 @@ function tf(s, vars) {
 // What's wrong with a written schedule, or ''. Steps arrive with blank rows
 // already dropped and water already read by numIn. needWater: the brew
 // starts by pouring, so at least one step has to say how much.
+// The first thing wrong with a list of steps, as { text, step, key } —
+// which step (1-based) and which of its fields — or '' when all is well.
 function stepsProblem(steps, needWater) {
   var prev = -1;
   for (var i = 0; i < steps.length; i++) {
     var st = steps[i], at = secondsOf(st.t), n = i + 1;
-    if (at === null) return tf('Step {n} needs a time, like 0:45.', { n: n });
-    if (at <= prev) return tf('Step times have to run forward — check step {n}.', { n: n });
+    if (at === null) return { text: tf('Step {n} needs a time, like 0:45.', { n: n }), step: n, key: 't' };
+    if (at <= prev) return { text: tf('Step times have to run forward — check step {n}.', { n: n }), step: n, key: 't' };
     prev = at;
-    if (!st.label) return tf('Step {n} needs a description.', { n: n });
-    if (st.water !== '' && !(st.water >= 0)) return tf('Step {n}: water has to be grams, like 50.', { n: n });
+    if (!st.label) return { text: tf('Step {n} needs a description.', { n: n }), step: n, key: 'label' };
+    if (st.water !== '' && !(st.water >= 0)) return { text: tf('Step {n}: water has to be grams, like 50.', { n: n }), step: n, key: 'water' };
   }
   if (needWater && steps.length && !steps.some(function (st) { return st.water > 0; })) {
-    return t('Add the water each pour adds (g), so the timer can follow along.');
+    return { text: t('Add the water each pour adds (g), so the timer can follow along.'), step: 1, key: 'water' };
   }
   return '';
+}
+
+/* ---- field errors ----
+   A form's problem is shown under the field it is about: the field ringed
+   in the error colour, the message beneath it (announced, role=alert), and
+   the form scrolled to it. Changing the field clears it. A problem with no
+   field on screen still falls back to a toast. */
+function clearFieldErrors(root) {
+  if (!root) return;
+  [].forEach.call(root.querySelectorAll('.field-err'), function (p) { p.remove(); });
+  [].forEach.call(root.querySelectorAll('[aria-invalid="true"]'), function (c) {
+    c.removeAttribute('aria-invalid');
+    c.removeAttribute('aria-errormessage');
+  });
+  [].forEach.call(root.querySelectorAll('.is-invalid'), function (c) { c.classList.remove('is-invalid'); });
+}
+
+function showFieldError(m, target, text) {
+  var root = m && m.el;
+  var el = root && target ? (typeof target === 'string' ? root.querySelector(target) : target) : null;
+  if (!el) { toast(text); return; }
+  clearFieldErrors(root);
+  // An enhanced select is shown as its combobox; the error belongs there.
+  var ctrl = el.tagName === 'SELECT' && el.hasAttribute('data-enhanced') && document.getElementById(el.id + '-q') || el;
+  var holder = ctrl.closest('.field, .stepbuild-row') || ctrl.parentNode;
+  var box = ctrl.closest('.combo-field, .inp-ratio');
+  var msg = document.createElement('p');
+  msg.className = 'field-err';
+  msg.id = 'err-' + (ctrl.id || 'field');
+  msg.setAttribute('role', 'alert');
+  msg.innerHTML = ICON.alert + '<span>' + esc(text) + '</span>';
+  holder.appendChild(msg);
+  ctrl.setAttribute('aria-invalid', 'true');
+  ctrl.setAttribute('aria-errormessage', msg.id);
+  if (box) box.classList.add('is-invalid');
+  holder.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  // A plain field takes focus so the fix starts at once; a combobox would
+  // pop its list open over the message, so it is only scrolled to.
+  if (!box || !box.classList.contains('combo-field')) ctrl.focus({ preventScroll: true });
+  function clear() {
+    msg.remove();
+    ctrl.removeAttribute('aria-invalid');
+    ctrl.removeAttribute('aria-errormessage');
+    if (box) box.classList.remove('is-invalid');
+    ctrl.removeEventListener('input', clear);
+    el.removeEventListener('change', clear);
+  }
+  ctrl.addEventListener('input', clear);
+  el.addEventListener('change', clear);
 }
 
 // True when any filled-in time is not later than the filled-in time before it.
@@ -6927,27 +6994,31 @@ function readRecipeForm(m) {
    drawing to all agree, by the kind of brew. Checked on save, so nothing
    turns up missing halfway through a pour. Returns a message, or ''. */
 function recipeProblem(d) {
-  if (!d.coffeeId) return t('Pick a coffee first.');
-  if (!d.methodId) return t('Pick a brewing method.');
+  function at(field, text) { return { text: text, field: field }; }
+  if (!d.coffeeId) return at('#f-coffee-sel', t('Pick a coffee first.'));
+  if (!d.methodId) return at('#f-method-sel', t('Pick a brewing method.'));
   var ty = methodType(findIn('method', d.methodId));
   var noPours = ty === 'Espresso' || ty === 'Moka pot';
-  if (isNaN(d.dose) || isNaN(d.water) || isNaN(d.temp)) return t('Dose, water and temperature have to be numbers.');
-  if (d.brewTime && secondsOf(d.brewTime) === null) return t('Write the brew time as minutes:seconds, like 3:30.');
-  if (!(d.dose > 0)) return t('Add the coffee dose.');
-  if (!noPours && !(d.water > 0)) return t('Add the water.');
+  var nan = isNaN(d.dose) ? '#f-dose' : isNaN(d.water) ? '#f-water' : isNaN(d.temp) ? '#f-temp' : '';
+  if (nan) return at(nan, t('Dose, water and temperature have to be numbers.'));
+  if (d.brewTime && secondsOf(d.brewTime) === null) return at('#f-time', t('Write the brew time as minutes:seconds, like 3:30.'));
+  if (!(d.dose > 0)) return at('#f-dose', t('Add the coffee dose.'));
+  if (!noPours && !(d.water > 0)) return at('#f-water', t('Add the water.'));
   if (!styleProvidesSteps(d.styleId)) {
+    // Steps saved on the recipe itself, from before styles carried them;
+    // the form no longer shows them, so there is no field to point at.
     var bad = stepsProblem(d.steps, !noPours);
-    if (bad) return bad;
+    if (bad) return at(null, bad.text);
     var poured = d.steps.reduce(function (a, s) { return a + (Number(s.water) || 0); }, 0);
     if (poured && d.water > 0 && Math.round(poured) !== Math.round(d.water)) {
-      return tf('The pours add up to {a} g, but the water is {b} g — make them match.', { a: poured, b: d.water });
+      return at('#f-water', tf('The pours add up to {a} g, but the water is {b} g — make them match.', { a: poured, b: d.water }));
     }
   }
   if (!timerPlan(d)) {
-    return t(ty === 'Espresso' ? 'Add the shot time.' : 'Add the total brew time, or pick a recipe style with steps.');
+    return at('#f-time', t(ty === 'Espresso' ? 'Add the shot time.' : 'Add the total brew time, or pick a recipe style with steps.'));
   }
   if (ty === 'Pour over' && !effectiveSteps(d).some(function (s) { return Number(s.water) > 0; })) {
-    return t('Pick a recipe style with pouring steps, so the timer can follow along.');
+    return at('#f-style-sel', t('Pick a recipe style with pouring steps, so the timer can follow along.'));
   }
   return '';
 }
@@ -6966,7 +7037,7 @@ function saveRecipe(m) {
     d.steps.forEach(function (s) { s.water = numIn(s.water); });
   }
   var problem = recipeProblem(d);
-  if (problem) { toast(problem); return; }
+  if (problem) { showFieldError(m, problem.field, problem.text); return; }
   d.steps.forEach(function (s) { if (s.water === '') s.water = 0; });
 
   var now = Date.now();
@@ -8618,9 +8689,11 @@ function scanBlockHTML(state) {
       '<p>' + esc(state.label || t('Reading the label…')) + '</p></div>';
   } else if (state && state.error) {
     inner = '<p class="scan-err">' + esc(state.error) + '</p>' +
-      '<button class="btn btn-primary" data-action="scan-label"><span class="btn-label">' + ICON.camera + esc(t('Try again')) + '</span></button>';
+      '<button class="btn btn-ghost" data-action="scan-label"><span class="btn-label">' + ICON.camera + esc(t('Try again')) + '</span></button>';
   } else {
-    inner = '<button class="btn btn-primary" data-action="scan-label"><span class="btn-label">' + ICON.camera + esc(t('Scan label')) + '</span></button>' +
+    // Quiet until it runs: the form's one orange button is its Save. While
+    // reading it turns orange and spins, the one thing happening.
+    inner = '<button class="btn btn-ghost" data-action="scan-label"><span class="btn-label">' + ICON.camera + esc(t('Scan label')) + '</span></button>' +
       '<p>' + esc(t('Fill the frame with the label itself, not the whole bag — the panel listing origin, process and notes. Small print needs a close, straight, evenly lit shot. Nothing leaves your device.')) + '</p>';
   }
   return '<div class="scan">' + inner + '</div>';
@@ -9150,13 +9223,13 @@ function saveEntity(m) {
   var def = ENTITIES[m.type];
   readEntityForm(m, def);
   var d = m.draft;
-  if (!d.name) { toast(t('Give it a name first.')); return; }
+  if (!d.name) { showFieldError(m, '#e-name', t('Give it a name first.')); return; }
   var badRatio = def.fields.filter(function (f) {
     return f.kind === 'ratio' && d[f.k] && !(Number(d[f.k].slice(2)) > 0);
   })[0];
-  if (badRatio) { toast(t('The ratio needs a number of grams of water, like 16.')); return; }
+  if (badRatio) { showFieldError(m, '#e-' + badRatio.k, t('The ratio needs a number of grams of water, like 16.')); return; }
   var missing = def.fields.filter(function (f) { return f.req && f.k !== 'name' && !d[f.k]; })[0];
-  if (missing) { toast(t('Choose a type first.')); return; }
+  if (missing) { showFieldError(m, '#e-' + missing.k, t('Choose a type first.')); return; }
   // Two of the same name can't be told apart in a picker. Coffees may share
   // a name across roasters ("Bourbon" from two of them), not within one.
   var key = function (v) { return String(v || '').trim().toLowerCase(); };
@@ -9164,13 +9237,23 @@ function saveEntity(m) {
     return e.id !== d.id && key(e.name) === key(d.name) &&
       (m.type !== 'coffee' || key(roasterNameOf(e)) === key(d.roasterName));
   })[0];
-  if (clash) { toast(tf('You already have one called “{name}”.', { name: clash.name })); return; }
-  // Drop the blank row the builder always keeps at the end.
+  if (clash) { showFieldError(m, '#e-name', tf('You already have one called “{name}”.', { name: clash.name })); return; }
+  // Drop the blank row the builder always keeps at the end, remembering
+  // which row each kept step came from so a problem can point at it.
   if (d.steps) {
-    d.steps = d.steps.filter(function (s) { return s.t || s.label || s.water; });
+    var rowOf = [];
+    d.steps = d.steps.filter(function (s, i) {
+      var keep = s.t || s.label || s.water;
+      if (keep) rowOf.push(i);
+      return keep;
+    });
     d.steps.forEach(function (s) { s.water = numIn(s.water); });
     var bad = stepsProblem(d.steps, true);
-    if (bad) { toast(bad); return; }
+    if (bad) {
+      var row = m.el && m.el.querySelectorAll('.stepbuild-row')[rowOf[bad.step - 1]];
+      showFieldError(m, row && row.querySelector('[data-s="' + bad.key + '"]'), bad.text);
+      return;
+    }
     d.steps.forEach(function (s) { if (s.water === '') s.water = 0; });
   }
 
@@ -9628,19 +9711,23 @@ document.addEventListener('click', function (ev) {
     case 'delete':
       ev.preventDefault();
       closeMenu();
+      // Deleted at once, with Undo in the toast for a few seconds instead of
+      // a confirmation first: the safer path is the one you can take back.
       var dr = recipeById(id);
       if (!dr) return;
-      confirmDanger({
-        title: t('Delete recipe'),
-        body: '<p>' + esc(tf('Delete “{name}”?', { name: titleOf(dr) })) + '</p>',
-        confirmLabel: t('Delete'),
-        onConfirm: function () {
-          closeModal();
-          state.recipes = state.recipes.filter(function (r) { return r.id !== id; });
+      var at = state.recipes.indexOf(dr);
+      state.recipes.splice(at, 1);
+      save();
+      location.hash = '#/';
+      render();
+      toast(t('Recipe deleted.'), {
+        label: t('Undo'),
+        run: function () {
+          if (recipeById(dr.id)) return;
+          state.recipes.splice(Math.min(at, state.recipes.length), 0, dr);
           save();
-          location.hash = '#/';
+          location.hash = '#/r/' + encodeURIComponent(dr.id);
           render();
-          toast(t('Recipe deleted.'));
         }
       });
       return;

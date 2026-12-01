@@ -1711,6 +1711,17 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
   animation:toastin var(--dur-base) var(--ease-out) both;max-width:88vw;text-align:center;
 }
 @keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast[hidden]{display:none}
+.toast{width:max-content;max-width:calc(100vw - 32px)}
+/* On a phone the toast sits above whatever floats at the foot: the nav
+   capsule (--nav-h), or the brew bar and form actions where it is hidden. */
+@media(max-width:860px){ .toast{bottom:calc(max(var(--nav-h, 0px), 84px) + 10px)} }
+.toast.has-action:not([hidden]){display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;text-align:left}
+.toast-action{
+  flex:none;min-height:40px;padding:0 16px;border-radius:var(--radius-full);
+  font:var(--weight-semibold) 14px/1 var(--font-text);color:var(--text-accent);background:var(--surface-sunken);
+}
+.toast-action:hover{background:var(--surface-accent)}
 
 .foot{padding:34px 24px 44px;color:var(--text-muted);font:var(--weight-regular) var(--text-caption)/1.5 var(--font-text);text-align:center}
 
@@ -3588,3 +3599,11 @@ body:has(.gate-screen){padding-bottom:0}
 @keyframes btnSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.btn.is-loading::after{animation-duration:1.6s}}
 .scan .btn.is-loading + .scan-busy{margin-top:12px}
+
+/* ---------- field errors ----------
+   The problem under the field it is about (see showFieldError). */
+.field-err{display:flex;align-items:flex-start;gap:6px;margin:6px 0 0;font:var(--weight-medium) 13px/1.35 var(--font-text);color:var(--state-error)}
+.field-err .ico{width:15px;height:15px;flex:none;margin-top:1px}
+.inp[aria-invalid="true"],.combo-field.is-invalid,.inp-ratio.is-invalid{border-color:var(--state-error)}
+.inp[aria-invalid="true"]:focus,.combo-field.is-invalid:focus-within,.inp-ratio.is-invalid:focus-within{box-shadow:0 0 0 2px var(--bg-app),0 0 0 4px var(--state-error)}
+.stepbuild-row .field-err{grid-column:2 / -1}
