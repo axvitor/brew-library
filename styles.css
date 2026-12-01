@@ -1870,7 +1870,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 .rd-brew:hover{background:var(--roast-700)}
 .rd-brew:active{transform:scale(.98)}
 .rd-brew-end{display:flex;align-items:center;gap:10px}
-.rd-brew-time{font-weight:var(--weight-light);opacity:.85;font-variant-numeric:tabular-nums}
+.rd-brew-time{font-weight:var(--weight-light);font-variant-numeric:tabular-nums}
 .rd-brew-disc{width:42px;height:42px;border-radius:var(--radius-full);background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
 .rd-brew-disc .ico{width:14px;height:14px}
 .rd-edit{width:58px;height:58px}
@@ -2115,7 +2115,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   --text-title:#1A1816;
   --text-body:#3F3B36;
   --text-muted:#6B675F;
-  --text-faint:#857F77;
+  --text-faint:#736E67;
   --text-on-inverse:#1A1816;
   --text-on-inverse-muted:#6B675F;
   --text-accent:#B23F0F;
@@ -3072,3 +3072,28 @@ body:has(.gate-screen){padding-bottom:0}
 .inp[aria-invalid="true"],.combo-field.is-invalid,.inp-ratio.is-invalid{border-color:var(--state-error)}
 .inp[aria-invalid="true"]:focus,.combo-field.is-invalid:focus-within,.inp-ratio.is-invalid:focus-within{box-shadow:0 0 0 2px var(--bg-app),0 0 0 4px var(--state-error)}
 .stepbuild-row .field-err{grid-column:2 / -1}
+
+/* ---------- light theme: contrast ----------
+   The floating orange buttons are see-through on a dark page, which only
+   deepens them; over the light page the same 86% fill came out pale and
+   the white label fell to 3.9:1. Solid there (white on #C84A16 is 4.7:1). */
+[data-theme="light"] .rd-bar .rd-brew,
+[data-theme="light"] .page .sheet-foot .btn-primary{
+  background:radial-gradient(100% 70% at 50% 0%, rgba(255,255,255,.22), transparent 65%),var(--accent-timer);
+}
+[data-theme="light"] .rd-bar .rd-brew:hover,
+[data-theme="light"] .page .sheet-foot .btn-primary:hover{
+  background:radial-gradient(100% 70% at 50% 0%, rgba(255,255,255,.22), transparent 65%),var(--roast-700);
+}
+
+/* Library tab counts: the muted ink, not a faded label (55% opacity fell
+   below 3:1); the chosen tab's count takes its accent. */
+.tab-count{color:var(--text-muted);font-weight:var(--weight-regular)}
+.tabs button[aria-pressed="true"] .tab-count,.tabs button.on .tab-count{color:inherit}
+
+/* Ranking's waiting cards: the name is the way to the recipe, so it gets a
+   full-height target without moving the text. */
+.rk-wcard .nm{padding:4px 0;margin:-4px 0}
+
+/* The library search was left with the browser's own placeholder grey. */
+.search input::placeholder{color:var(--text-faint)}

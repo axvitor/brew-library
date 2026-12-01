@@ -1102,6 +1102,9 @@ var TRANSLATIONS = {
     'target': 'meta',
     'Add': 'Adicione',
     'up to': 'até',
+    'Add {g} grams': 'Adicione {g} gramas',
+    'over {s} seconds': 'em {s} segundos',
+    'up to {g} grams': 'até {g} gramas',
     'Close': 'Fechar',
     'Restart': 'Recomeçar',
     'Skip to next step': 'Pular para a próxima etapa',
@@ -5628,7 +5631,13 @@ function timerPaint() {
       (seg.from ? ' · ' + t('up to') + ' ' + seg.upto + ' g' : '')
     : '';
   var say = el.querySelector('.timer-announce');
-  if (say) say.textContent = t('Step') + ' ' + (i + 1) + ' ' + t('of') + ' ' + plan.segs.length + '. ' + t(seg.label);
+  // Read out with the pour itself, for brewing with both hands busy —
+  // in words, since a screen reader stumbles over "50 g · up to 100 g".
+  var spoken = seg.water ? [tf('Add {g} grams', { g: seg.water })]
+    .concat(seg.pour ? [tf('over {s} seconds', { s: seg.pour })] : [])
+    .concat(seg.from ? [tf('up to {g} grams', { g: seg.upto })] : []).join(', ') + '.' : '';
+  if (say) say.textContent = t('Step') + ' ' + (i + 1) + ' ' + t('of') + ' ' + plan.segs.length + '. ' + t(seg.label) +
+    (spoken ? ' ' + spoken : '');
   if (rows[i] && rows[i].offsetParent) rows[i].scrollIntoView({ block: 'nearest' });
 
   // Restart the attention pulse from the top on every step change.
@@ -9349,8 +9358,9 @@ function libraryListHTML(tab) {
 
 function libraryTabsHTML() {
   return Object.keys(ENTITIES).map(function (tab) {
-    return '<button data-action="lib-tab" data-type="' + tab + '" class="' + (tab === libraryTab ? 'on' : '') + '">' +
-      esc(t(ENTITIES[tab].plural)) + ' <span style="opacity:.55">' + coll(tab).length + '</span></button>';
+    return '<button data-action="lib-tab" data-type="' + tab + '" class="' + (tab === libraryTab ? 'on' : '') + '" ' +
+      'aria-pressed="' + (tab === libraryTab ? 'true' : 'false') + '">' +
+      esc(t(ENTITIES[tab].plural)) + ' <span class="tab-count">' + coll(tab).length + '</span></button>';
   }).join('');
 }
 
@@ -9373,7 +9383,7 @@ function renderLibrary() {
     '<div class="tabs" id="libTabs">' + libraryTabsHTML() + '</div>' +
     '<div class="search library-search">' + ICON.search +
       '<input id="libQ" type="search" autocomplete="off" value="' + esc(libraryQuery) + '" ' +
-        'placeholder="' + esc(librarySearchPlaceholder()) + '" />' +
+        'placeholder="' + esc(librarySearchPlaceholder()) + '" aria-label="' + esc(librarySearchPlaceholder()) + '" />' +
     '</div>' +
     // Above the list, not below it: at the foot of fifty-eight coffees,
     // adding one meant scrolling past every coffee you already had.

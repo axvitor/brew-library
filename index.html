@@ -29,7 +29,7 @@
      of the staged app.js, styles.css and firebase-init.js on every commit,
      so it moves exactly when the code does. Enable it once per clone with
      `git config core.hooksPath .githooks`. -->
-<link rel="stylesheet" href="styles.css?v=5ef8440ce6" />
+<link rel="stylesheet" href="styles.css?v=78214d63b0" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -74,7 +74,7 @@
 
 
 <div id="modalRoot"></div>
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <button class="back-to-top" id="backToTop" data-action="back-to-top" aria-label="Back to top" data-i18n-aria>
   <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -83,7 +83,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js?v=5ef8440ce6"></script>
-<script src="app.js?v=5ef8440ce6"></script>
+<script src="firebase-init.js?v=78214d63b0"></script>
+<script src="app.js?v=78214d63b0"></script>
 </body>
 </html>
