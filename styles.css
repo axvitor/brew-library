@@ -1,198 +1,64 @@
 /* ============================================================
-   Brew Library — styled to the Cupform Design System v3
-   ("a beautifully made coffee notebook rendered as a
-   contemporary product")
+   Brew Library — styles
+   ------------------------------------------------------------
+   The app's look is the F4 "Evening" direction: dark first (with a
+   light theme), Albert Sans throughout, thin oversized numbers, pills
+   and large radii, one burnt-orange accent rationed to the brew and add
+   actions, and frosted glass for the controls that float over the page.
+   design-system.html documents it all, with live examples.
 
-   v3 is a different language from v2, not a retint. Gone: glass,
-   backdrop blur, gradients, glow shadows, the sap-green accent and
-   the Instrument Sans / Martian Mono / Newsreader trio. In their
-   place: unbleached paper surfaces with a 4.5% noise tooth, deep
-   pine green, one rationed roast accent, structure from hairlines
-   rather than shadow, and Libre Caslon Display / Archivo /
-   Courier Prime.
-
-   Two deliberate departures from v3 as delivered, both noted at
-   their definitions:
-   1. Dark mode. v3 ships a single paper palette with no dark
-      theme. This app has always had one, so the dark block below
-      is authored here from v3's own pine/ink ramps — faithful in
-      spirit, but not something v3 specifies.
-   2. Mobile sheets float with a margin on all sides and a uniform
-      radius, rather than docking flush to the bottom edge with
-      only the top corners rounded as v3's BottomSheet does. That
-      was an explicit product decision made earlier and is kept.
+   The file still reads in the order it was built: the Cupform v3 token
+   ramps and base components first, then the F4 skin further down, which
+   remaps the ramps and restyles the shared components. Declarations a
+   later rule always overrode have been removed, so what is left in the
+   early sections is what still applies.
    ============================================================ */
 
 :root{
   /* ---- Base ramps (v3 tokens/colors.css, verbatim) ---------- */
   --ink-900:#1C1713;
-  --ink-800:#2A231C;
-  --ink-700:#3D332A;
-  --ink-600:#584A3D;
-  --ink-500:#7A6A5A;
-  --ink-400:#9C8C7B;
-  --ink-300:#BFB2A2;
 
   --paper-000:#FFFCF7;
-  --paper-100:#F8F3EA;
-  --paper-200:#F1EADD;
-  --paper-300:#E7DECE;
-  --paper-400:#D9CDB9;
-  --paper-500:#C6B79F;
-
-  --pine-900:#1B2620;
-  --pine-800:#243128;
-  --pine-700:#2E3D33;
-  --pine-600:#3C5044;
-  --pine-500:#4E6656;
-  --pine-300:#8FA292;
-  --pine-100:#D6DED7;
-
-  --sage-500:#97A48F;
-  --sage-300:#BAC3B3;
-  --sage-100:#E3E7DF;
-
-  --roast-700:#8E3F22;
-  --roast-600:#AE522C;
-  --roast-500:#C2683B;
-  --roast-300:#E0A783;
-  --roast-100:#F6E3D6;
-
-  --caramel-500:#C9A87C;
-  --caramel-300:#DFC9A6;
-  --caramel-100:#F2E7D3;
-
-  --green-600:#4B6B4F;
-  --amber-600:#B58128;
-  --red-600:#9E3B2E;
-  --blue-600:#3E5B6B;
-
-  /* ---- Semantic aliases ------------------------------------- */
-  --bg-app:var(--paper-100);
-  --surface-card:var(--paper-000);
-  --surface-sunken:var(--paper-200);
-  --surface-inverse:var(--pine-700);
-  --surface-inverse-deep:var(--pine-900);
-  --surface-accent:var(--sage-100);
-  --surface-warm:var(--caramel-100);
-  --surface-scrim:rgba(28,23,19,.52);
-
-  --text-title:var(--ink-900);
-  --text-body:var(--ink-800);
-  --text-muted:var(--ink-500);
-  --text-faint:var(--ink-400);
-  --text-on-inverse:var(--paper-100);
-  --text-on-inverse-muted:var(--pine-300);
-  --text-accent:var(--roast-600);
-  --text-link:var(--pine-700);
-  --text-link-hover:var(--roast-600);
-
-  --border-hairline:#EDE5D7;
-  --border-default:#E0D7C6;
-  --border-strong:var(--paper-500);
-  --border-inverse:rgba(246,241,232,.18);
-  --border-focus:var(--pine-600);
-
-  --action-primary:var(--pine-700);
-  --action-primary-hover:var(--pine-600);
-  --action-primary-press:var(--pine-800);
-  --action-primary-text:var(--paper-000);
-  --action-secondary-border:var(--ink-300);
-  --action-disabled:var(--paper-300);
-  --action-disabled-text:var(--ink-400);
-
-  /* Add recipe: the app's standing call to action, in roast wherever it
-     appears — the nav's two shapes and the empty state's button. */
-  --nav-add-bg:var(--roast-600);
-
-  --accent-star:var(--roast-500);
-  --accent-star-empty:var(--paper-400);
-  --accent-favorite:var(--roast-600);
-  --accent-timer:var(--roast-600);
-
-  --state-success:var(--green-600);
-  --state-error:var(--red-600);
-  --state-error-surface:#F6E0DB;
-
-  /* ---- Type (v3 tokens/typography.css) ---------------------- */
-  --font-display:"Zilla Slab","Iowan Old Style",Georgia,serif;
-  --font-text:"Jost","Helvetica Neue",system-ui,sans-serif;
-  --font-mono:"Courier Prime",ui-monospace,"SF Mono",Menlo,monospace;
 
   --text-display-2:34px;
   --text-display-3:27px;
-  --text-heading:19px;
   --text-body-size:16px;
   --text-body-sm:15px;
   --text-label:13px;
   --text-caption:12px;
   --text-eyebrow:11px;
-
   --leading-tight:1.06;
   --leading-snug:1.22;
   --leading-body:1.5;
-
   --weight-regular:400;
   --weight-medium:500;
   --weight-semibold:600;
   --weight-bold:700;
-
-  --tracking-display:-0.015em;
   --tracking-label:0.02em;
-  --tracking-eyebrow:0.16em;
-  --tracking-mono:0.01em;
-
   --type-body:var(--weight-regular) var(--text-body-size)/var(--leading-body) var(--font-text);
   --type-body-sm:var(--weight-regular) var(--text-body-sm)/var(--leading-body) var(--font-text);
   --type-label:var(--weight-semibold) var(--text-label)/1.2 var(--font-text);
-  --type-eyebrow:var(--weight-bold) var(--text-eyebrow)/1.2 var(--font-text);
 
   /* ---- Space / shape / elevation / motion ------------------- */
   --gutter-screen:20px;
-  --stack-card:12px;
-  --pad-card:16px;
   --pad-card-lg:20px;
   --pad-sheet:20px;
-
-  --radius-xs:3px;
-  --radius-sm:4px;
-  --radius-md:6px;
-  --radius-lg:10px;
-  --radius-sheet:16px;
   --radius-full:999px;
-
   --border-w-hairline:1px;
   --border-w-strong:1.5px;
-
   --control-h-sm:36px;
-  --control-h-md:44px;
-  --control-h-lg:52px;
   --page-max:1240px;
-
-  /* Paper tooth. Flat noise, never a gradient — v3 forbids gradients
-     outright, so this is the only surface treatment in the system. */
-  --texture-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
-  --rule-dotted:repeating-linear-gradient(to right,var(--border-default) 0 2px,transparent 2px 6px);
-
-  --shadow-card:0 1px 1px rgba(45,34,24,.04),0 2px 6px rgba(45,34,24,.05);
-  --shadow-raised:0 1px 2px rgba(45,34,24,.06),0 6px 14px rgba(45,34,24,.07);
-  --shadow-sheet:0 -2px 4px rgba(45,34,24,.06),0 -14px 34px rgba(45,34,24,.14);
-  --shadow-press:inset 0 1px 2px rgba(45,34,24,.14);
-  --shadow-focus:0 0 0 2px var(--paper-000),0 0 0 4px var(--pine-600);
-
   --dur-instant:80ms;
   --dur-fast:140ms;
   --dur-base:220ms;
   --dur-slow:340ms;
   --dur-sheet:380ms;
   --dur-chart:640ms;
-
   --ease-standard:cubic-bezier(.2,.7,.25,1);
   --ease-out:cubic-bezier(.16,.84,.3,1);
   --ease-settle:cubic-bezier(.18,.9,.28,1.02);
   --ease-tap:cubic-bezier(.3,.9,.4,1);
   --ease-pop:cubic-bezier(.34,1.56,.64,1);
-
   --press-scale:0.972;
   --press-scale-card:0.988;
   --lift-hover:-1px;
@@ -242,7 +108,6 @@
   --amber-600:#E0A84A;
   --red-600:#F08A7A;
   --blue-600:#8FB3C9;
-
   --bg-app:#111010;
   --surface-card:#1C1B19;
   --surface-sunken:#252321;
@@ -251,7 +116,6 @@
   --surface-accent:rgba(200,74,22,.16);
   --surface-warm:#252321;
   --surface-scrim:rgba(0,0,0,.66);
-
   --text-title:#EDEBE7;
   --text-body:#D9D6D0;
   --text-muted:#A39F99;
@@ -261,7 +125,6 @@
   --text-accent:#F5A66B;
   --text-link:#F5A66B;
   --text-link-hover:#FFC08F;
-
   --border-hairline:#2E2C29;
   --border-default:#34312E;
   --border-strong:#4A4743;
@@ -277,17 +140,14 @@
   --action-secondary-border:#34312E;
   --action-disabled:#252321;
   --action-disabled-text:#6E6A65;
-
   --nav-add-bg:#C84A16;
   --accent-star:#F5A66B;
   --accent-star-empty:#4A4743;
   --accent-favorite:#F5A66B;
   --accent-timer:#C84A16;
-
   --state-success:#7FC59A;
   --state-error:#F08A7A;
   --state-error-surface:rgba(240,138,122,.14);
-
   --font-display:"Albert Sans","Helvetica Neue",system-ui,sans-serif;
   --font-text:"Albert Sans","Helvetica Neue",system-ui,sans-serif;
   --font-mono:"Albert Sans","Helvetica Neue",system-ui,sans-serif;
@@ -295,7 +155,6 @@
   --weight-thin:200;
   --tracking-display:-0.03em;
   --tracking-mono:0;
-
   --radius-xs:6px;
   --radius-sm:10px;
   --radius-md:16px;
@@ -306,14 +165,12 @@
 
   /* No paper tooth on a dark ground: F4 is flat. */
   --texture-paper:none;
-
   --shadow-card:0 1px 2px rgba(0,0,0,.4);
   --shadow-raised:0 18px 36px -14px rgba(0,0,0,.7);
   --shadow-sheet:0 -14px 40px rgba(0,0,0,.6);
   --shadow-press:inset 0 1px 2px rgba(0,0,0,.5);
   --shadow-focus:0 0 0 2px #111010,0 0 0 4px #F5A66B;
 }
-
 
 /* ---------- reset / base (v3 tokens/base.css) ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -343,17 +200,12 @@ svg.ico-fill{fill:currentColor;stroke:none}
 @media(max-width:640px){ .wrap{padding:0 var(--gutter-screen)} }
 
 /* Eyebrow: the system's only uppercase, tracked 0.16em. */
-.section-title,.lbl,.field > label,.detail-head .kicker,.steps-head span,
-.bigstat .k,.stat .k,.form-sep-label{
-  font:var(--type-eyebrow);letter-spacing:var(--tracking-eyebrow);
-  text-transform:uppercase;color:var(--text-muted);
-}
 
 /* ---------- brand ----------
    v3 has no logo: the brand is a lowercase wordmark in the display serif.
    The bean mark is this app's own and predates v3, so it stays. Lives in
    the sidebar now that the top bar is gone. */
-.brand-mark{width:22px;height:22px;fill:none;stroke:var(--pine-700);stroke-width:1.6;stroke-linecap:round;flex:none}
+.brand-mark{width:22px;height:22px;fill:none;stroke-width:1.6;stroke-linecap:round;flex:none}
 .brand-text{
   font-family:var(--font-display);font-weight:var(--weight-regular);font-size:22px;
   letter-spacing:var(--tracking-display);white-space:nowrap;color:var(--text-title);
@@ -386,14 +238,7 @@ svg.ico-fill{fill:currentColor;stroke:none}
 /* --- phone: bottom tab bar --- */
 @media(max-width:860px){
   .nav-brand{display:none}
-  .appnav{
-    left:0;right:0;bottom:0;
-    border-top:var(--border-w-hairline) solid var(--border-hairline);
-    padding:10px 12px max(26px, env(safe-area-inset-bottom));
-  }
-  .nav-items{gap:2px}
-  .nav-item{
-    flex:1 1 0;flex-direction:column;justify-content:center;gap:5px;min-height:44px;
+      .nav-item{flex-direction:column;
     font:var(--weight-semibold) 10px/1 var(--font-text);letter-spacing:.04em;text-align:center;
   }
   /* The primary action is a raised disc in roast. That widens what roast
@@ -402,17 +247,11 @@ svg.ico-fill{fill:currentColor;stroke:none}
      app's single standing call to action, and pine made it read as one
      more piece of navigation. */
   .nav-add .nav-add-mark{
-    width:52px;height:52px;border-radius:var(--radius-full);
-    background:var(--nav-add-bg);color:var(--paper-000);
-    display:flex;align-items:center;justify-content:center;margin-top:-16px;
-    box-shadow:0 4px 12px rgba(174,82,44,.32);
+    display:flex;align-items:center;justify-content:center;
     transition:var(--transition-control);
   }
   .nav-add span{white-space:nowrap}
-  /* The bar floats over the page, so the page has to end above it.
-     --nav-h is measured in app.js; the fallback covers first paint. */
-  body{padding-bottom:calc(var(--nav-h, 88px) + 16px)}
-}
+  }
 
 /* --- desktop: sidebar --- */
 @media(min-width:861px){
@@ -429,16 +268,12 @@ svg.ico-fill{fill:currentColor;stroke:none}
     font:var(--type-label);letter-spacing:var(--tracking-label);color:var(--text-body);
   }
   .nav-item:hover{background:var(--surface-sunken);color:var(--text-title)}
-  .nav-item.on{background:var(--surface-accent);color:var(--action-primary);font-weight:var(--weight-bold)}
-  .nav-item .ico{color:inherit}
+    .nav-item .ico{color:inherit}
   /* Add recipe is the one filled row — the sidebar's single primary. */
   .nav-add{
-    margin-top:6px;background:var(--nav-add-bg);color:var(--paper-000);
     font-weight:var(--weight-semibold);
   }
-  .nav-add:hover{background:var(--roast-500);color:var(--paper-000)}
-  .nav-add:active{background:var(--roast-700)}
-  .nav-add .nav-add-mark{display:flex;align-items:center}
+      .nav-add .nav-add-mark{display:flex;align-items:center}
   /* Measured in app.js — zero while the nav is hidden, so the sign-in
      screen is not inset by a sidebar that is not there. */
   body{padding-left:var(--nav-w, 0px)}
@@ -447,9 +282,8 @@ svg.ico-fill{fill:currentColor;stroke:none}
 /* ---------- buttons (v3 core/Button) ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:var(--control-h-md);padding:0 18px;border-radius:var(--radius-md);
-  font:var(--weight-semibold) 15px/1 var(--font-text);
-  letter-spacing:var(--tracking-label);white-space:nowrap;
+  min-height:var(--control-h-md);padding:0 18px;
+  font:var(--weight-semibold) 15px/1 var(--font-text);white-space:nowrap;
   border:var(--border-w-hairline) solid transparent;
   transition:var(--transition-control);
   -webkit-tap-highlight-color:transparent;
@@ -461,29 +295,18 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .btn-primary[data-action="new-recipe"]:active{background:var(--roast-700)}
 .btn-primary:hover{background:var(--action-primary-hover);border-color:var(--action-primary-hover)}
 .btn-primary:active{background:var(--action-primary-press)}
-/* v3's "secondary": paper fill, ink hairline. */
-.btn-ghost{background:var(--surface-card);color:var(--text-title);border-color:var(--action-secondary-border)}
-.btn-ghost:hover{background:var(--surface-sunken)}
 .btn-quiet{color:var(--text-muted);border-color:transparent;background:transparent}
-.btn-quiet:hover{color:var(--text-title);background:var(--surface-sunken)}
-/* v3 danger is an outlined destructive, not a text link. */
+.btn-quiet:hover{color:var(--text-title)}
 /* Roast fill, matching the timer's own start control so the brew action
    looks the same wherever it appears. Rationed to exactly that: v3 reserves
    roast for the live timer, and a second accent button would spend it. */
-.btn-accent{background:var(--roast-600);color:var(--paper-000);border-color:var(--roast-600)}
-.btn-accent:hover{background:var(--roast-500);border-color:var(--roast-500)}
-.btn-accent:active{background:var(--roast-700)}
 .btn-danger{color:var(--state-error);border-color:var(--state-error);background:transparent}
 .btn-danger:hover{background:var(--state-error-surface);border-color:var(--state-error)}
-.btn-icon{width:var(--control-h-md);padding:0}
 .btn-sm{min-height:var(--control-h-sm);font-size:var(--text-label);padding:0 14px}
-.btn-sm.btn-icon{width:var(--control-h-sm)}
 .btn:disabled{background:var(--action-disabled);color:var(--action-disabled-text);border-color:var(--action-disabled);pointer-events:none}
 .btn:active:not(:disabled){transform:scale(var(--press-scale));box-shadow:var(--shadow-press)}
 
 /* Google sign-in keeps its own neutral treatment. */
-.btn-google{background:var(--surface-card);color:var(--text-title);border-color:var(--action-secondary-border)}
-.btn-google:hover{background:var(--surface-sunken)}
 .btn-google .ico{width:19px;height:19px}
 .btn-google:active{transform:scale(var(--press-scale))}
 
@@ -496,28 +319,19 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .menu-holder{position:relative;display:flex;align-items:center}
 .menu{
   position:absolute;right:0;top:46px;min-width:212px;z-index:70;
-  background:var(--surface-card);background-image:var(--texture-paper);
   border:var(--border-w-hairline) solid var(--border-default);border-radius:var(--radius-lg);
   box-shadow:var(--shadow-raised);padding:6px;
   transform-origin:top right;animation:menuPop var(--dur-base) var(--ease-out) both;
 }
-.menu button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:var(--radius-sm);font:var(--type-body-sm);color:var(--text-body);transition:background-color var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
-.menu button:hover{background:var(--surface-sunken);color:var(--text-title)}
+.menu button{text-align:left;padding:9px 12px;border-radius:var(--radius-sm);font:var(--type-body-sm);color:var(--text-body);transition:background-color var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.menu button:hover{color:var(--text-title)}
 .menu button.danger{color:var(--state-error)}
 /* Section heading inside the menu — the language group needs a name, and
    the chosen option is ticked rather than merely highlighted. */
-.menu-label{
-  padding:8px 14px 4px;font:var(--type-eyebrow);letter-spacing:var(--tracking-eyebrow);
-  text-transform:uppercase;color:var(--text-faint);
-}
 .menu button.on{font-weight:var(--weight-semibold);color:var(--text-title)}
 .menu button.on::after{content:"✓";margin-left:auto;padding-left:10px;color:var(--action-primary)}
 .menu button{display:flex;align-items:center;width:100%}
 .menu-sep{height:1px;background:var(--border-hairline);margin:6px 4px}
-.menu-account{padding:8px 12px 6px}
-.menu-account-email{font:var(--weight-medium) var(--text-caption)/1.3 var(--font-text);color:var(--text-muted);word-break:break-all}
-.menu-account[hidden]{display:none}
-
 
 /* ---------- home entrance ----------
    The page assembles top to bottom as you arrive. Gated on .view-enter,
@@ -532,51 +346,28 @@ svg.ico-fill{fill:currentColor;stroke:none}
    stops reading as the page settling and starts reading as a queue. */
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-.view-enter .greet,
-.view-enter .hero,
-.view-enter .chips,
-.view-enter .sechead,
-.view-enter .resume{animation:cardIn var(--dur-slow) var(--ease-out) both}
+.view-enter .hero,.view-enter .chips,.view-enter .resume{animation:cardIn var(--dur-slow) var(--ease-out) both}
 
-.view-enter .greet{animation-delay:0s}
 .view-enter .hero{animation-delay:.04s}
 /* Opacity only, no transform. .filters is position:sticky, and an element
    with a transform becomes the containing block for its fixed and sticky
    behaviour — animating it would break the stick. */
 .view-enter .filters{animation:fadeIn var(--dur-slow) var(--ease-out) both;animation-delay:.08s}
 .view-enter .chips{animation-delay:.12s}
-.view-enter .sechead{animation-delay:.16s}
 .view-enter .resume{animation-delay:.16s}
 
 /* ---------- greeting ----------
    Who you are and what day it is, above the headline. The avatar is the
    way to the account page now that there is no top bar to hang it in. */
-.greet{display:flex;align-items:center;gap:12px;padding:22px 0 20px}
-.greet-av{
-  width:var(--control-h-md);height:var(--control-h-md);border-radius:var(--radius-full);
-  overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;
-  background:var(--action-primary);color:var(--action-primary-text);
-  font:var(--weight-semibold) 15px/1 var(--font-text);
-  border:var(--border-w-hairline) solid var(--border-default);
-  transition:var(--transition-control);
-}
-.greet-av:hover{border-color:var(--border-strong)}
-.greet-av img{width:100%;height:100%;object-fit:cover;display:block}
-.greet-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
-.greet-day{
-  font:var(--type-eyebrow);letter-spacing:var(--tracking-eyebrow);
-  text-transform:uppercase;color:var(--text-muted);
-}
-.greet-name{font:var(--weight-regular) 16px/1.2 var(--font-text);color:var(--text-title)}
 
 /* ---------- hero ---------- */
 .hero{padding:0 0 22px}
-.hero h1{font:var(--weight-regular) clamp(30px,4.6vw,44px)/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-display)}
+.hero h1{font:var(--weight-regular) clamp(30px,4.6vw,44px)/var(--leading-tight) var(--font-display)}
 /* The one italic in the app, and the one place roast carries type — it
    marks the question, not a control, so it doesn't spend the accent. */
 .hero h1 em{font-style:italic;color:var(--text-accent)}
 .hero p{color:var(--text-muted);margin-top:12px;font:var(--type-body-sm);max-width:52ch}
-.hero .count{font-family:var(--font-mono);font-weight:var(--weight-bold);font-variant-numeric:tabular-nums;color:var(--text-title)}
+.hero .count{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-title)}
 
 /* ---------- method chips ----------
    A shortcut past the combo filters for the methods actually in use. */
@@ -609,51 +400,13 @@ svg.ico-fill{fill:currentColor;stroke:none}
   background:var(--surface-inverse);background-image:var(--texture-paper);
   border-radius:var(--radius-lg);color:var(--text-on-inverse);
 }
-.resume-link{position:absolute;inset:0;z-index:0}
-.resume-mark{
-  position:absolute;right:-26px;top:-22px;width:150px;height:150px;
-  opacity:.13;color:var(--sage-300);fill:none;stroke:currentColor;stroke-width:1;
-}
-.resume-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;padding:18px;pointer-events:none}
-.resume-top{display:flex;flex-direction:column;gap:6px}
-.resume-kicker{
-  font:var(--type-eyebrow);letter-spacing:var(--tracking-eyebrow);
-  text-transform:uppercase;color:var(--sage-300);
-}
-.resume-name{font:var(--weight-regular) 23px/var(--leading-snug) var(--font-display);letter-spacing:var(--tracking-display)}
-.resume-meta{font:var(--type-body-sm);font-size:13px;color:var(--text-on-inverse-muted)}
-.resume-row{display:flex;align-items:center;gap:12px}
-.resume-stats{display:flex;gap:18px;flex:1;min-width:0}
-.rs{display:flex;flex-direction:column;gap:2px}
-.rs .k{
-  font:var(--type-eyebrow);font-size:10px;letter-spacing:var(--tracking-eyebrow);
-  text-transform:uppercase;color:var(--text-on-inverse-muted);
-}
-.rs .v{font:var(--weight-bold) 16px/1.1 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-on-inverse)}
 /* Roast, and the one on this screen: this is the brew action. */
-.resume-brew{
-  pointer-events:auto;flex:none;display:inline-flex;align-items:center;gap:8px;
-  min-height:var(--control-h-md);padding:0 18px;border-radius:var(--radius-full);
-  background:var(--accent-timer);color:var(--paper-000);
-  font:var(--weight-semibold) 14px/1 var(--font-text);letter-spacing:var(--tracking-label);
-  transition:var(--transition-control);
-}
-.resume-brew:hover{background:var(--roast-500)}
-.resume-brew:active{transform:scale(var(--press-scale))}
-.resume-brew .ico{width:16px;height:16px}
 /* Espresso has no pour schedule, so there is no ring to start. Same pill
    as Brew so the card's shape never changes, but outlined rather than
    filled — it opens a recipe, it does not start anything, and roast is
    the brew action's colour alone. */
-.resume-open{
-  background:transparent;color:var(--text-on-inverse);
-  border:var(--border-w-hairline) solid var(--border-inverse);
-}
-.resume-open:hover{background:rgba(246,241,232,.10);color:var(--text-on-inverse)}
 
 /* ---------- section heading ---------- */
-.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px}
-.sechead-count{font:var(--weight-bold) var(--text-caption)/1 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-faint)}
 
 /* ---------- filter bar ---------- */
 .filters{
@@ -682,9 +435,9 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .search{position:relative;flex:1 1 210px;min-width:170px}
 .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-faint);width:17px;height:17px}
 .search input{
-  width:100%;height:var(--control-h-md);padding:0 12px 0 38px;border-radius:var(--radius-md);
-  border:var(--border-w-hairline) solid var(--border-default);background:var(--surface-card);
-  outline:none;font:var(--type-body-sm);color:var(--text-title);
+  width:100%;height:var(--control-h-md);padding:0 12px 0 38px;
+  border:var(--border-w-hairline) solid var(--border-default);
+  outline:none;font:var(--type-body-sm);
   transition:var(--transition-control);
 }
 .search input:hover{border-color:var(--border-strong)}
@@ -694,8 +447,8 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .sel select{
   appearance:none;-webkit-appearance:none;
   height:var(--control-h-md);padding:0 34px 0 14px;border-radius:var(--radius-md);
-  border:var(--border-w-hairline) solid var(--border-default);background:var(--surface-card);
-  font:var(--type-body-sm);color:var(--text-body);outline:none;max-width:190px;
+  border:var(--border-w-hairline) solid var(--border-default);
+  font:var(--type-body-sm);outline:none;max-width:190px;
   text-overflow:ellipsis;transition:var(--transition-control);
 }
 .sel select:hover{border-color:var(--border-strong)}
@@ -721,7 +474,7 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .combo-field{
   display:flex;align-items:center;gap:8px;
   height:var(--control-h-md);padding:0 6px 0 12px;border-radius:var(--radius-md);
-  border:var(--border-w-hairline) solid var(--border-default);background:var(--surface-card);
+  border:var(--border-w-hairline) solid var(--border-default);
   transition:var(--transition-control);
 }
 .combo-field:hover{border-color:var(--border-strong)}
@@ -760,7 +513,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .combo-list{
   position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:22;
   max-height:min(52vh, 420px);overflow-y:auto;padding:4px;
-  background:var(--surface-card);background-image:var(--texture-paper);
   border:var(--border-w-hairline) solid var(--border-default);border-radius:var(--radius-md);
   box-shadow:var(--shadow-raised);
   animation:menuPop var(--dur-fast) var(--ease-out) both;
@@ -770,8 +522,7 @@ svg.ico-fill{fill:currentColor;stroke:none}
   border-radius:var(--radius-sm);font:var(--type-body-sm);color:var(--text-title);
   cursor:pointer;transition:background var(--dur-fast) var(--ease-standard);
 }
-.combo-opt:hover{background:var(--surface-sunken)}
-.combo-opt.on{font-weight:var(--weight-semibold);background:var(--surface-sunken)}
+.combo-opt.on{font-weight:var(--weight-semibold)}
 .combo-opt-label{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .combo-opt-meta{font:var(--weight-medium) 12px/1 var(--font-mono);color:var(--text-faint)}
 /* Secondary words rather than a count — a coffee's roaster in the recipe form. */
@@ -842,7 +593,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .pill-toggle.on{border-color:var(--action-primary);background:var(--action-primary);color:var(--action-primary-text)}
 .pill-toggle:active{transform:scale(var(--press-scale))}
 .pill-toggle .ico{width:15px;height:15px}
-.filters .spacer{flex:1}
 
 /* ---------- filters page ----------
    The five entity combos, favourites and sort, as a committed form:
@@ -884,24 +634,18 @@ svg.ico-fill{fill:currentColor;stroke:none}
   transition:border-color var(--dur-base) var(--ease-standard),transform var(--dur-fast) var(--ease-tap),box-shadow var(--dur-base) var(--ease-standard);
   animation:cardIn var(--dur-slow) var(--ease-out) both;
 }
-.card-link{position:absolute;inset:0;z-index:0;border-radius:inherit}
-.card-content{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;height:100%;padding:var(--pad-card-lg);pointer-events:none}
-.card-content .cardbtn,.card-content .fav{pointer-events:auto}
 /* hover:hover, not a bare :hover, so touch devices never see a lingering
    hover state after a tap. */
 @media (hover:hover){
   .card:hover{border-color:var(--border-strong);transform:translateY(var(--lift-hover));box-shadow:var(--shadow-raised)}
 }
 .card:active{transform:scale(var(--press-scale-card));box-shadow:none}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 /* Recipe names carry the voice, so they take the display serif. */
-.card-title{font:var(--weight-regular) 23px/var(--leading-snug) var(--font-display);letter-spacing:var(--tracking-display);color:var(--text-title)}
-.card-sub{font:var(--type-body-sm);font-size:13.5px;color:var(--text-muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dot{width:3px;height:3px;border-radius:50%;background:var(--text-faint);flex:none}
 
 /* Favourite mark — v3 uses a bookmark, not a star, and gives it the
    system's one and only spring. */
-.fav{color:var(--text-faint);padding:2px;line-height:0;border-radius:var(--radius-full);flex:none;position:relative;transition:color var(--dur-fast) var(--ease-standard)}
+.fav{color:var(--text-faint);padding:2px;line-height:0;border-radius:var(--radius-full);flex:none;transition:color var(--dur-fast) var(--ease-standard)}
 .fav:hover{color:var(--accent-favorite)}
 .fav.on{color:var(--accent-favorite)}
 .fav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:fill var(--dur-fast) var(--ease-standard)}
@@ -913,35 +657,19 @@ svg.ico-fill{fill:currentColor;stroke:none}
 @keyframes favRing{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.5);opacity:0}}
 .fav:active{transform:scale(var(--press-scale))}
 
-.card-head-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.card-kind{margin-bottom:2px}
 /* The score sits with the name and roaster: it says how the cup turned
    out, not how much of anything went in, so it belongs to the identity
    block rather than the row of measured quantities below. */
-.card-rating{margin-top:2px;line-height:0}
-.card-foot{display:flex;align-items:flex-end;gap:12px;margin-top:auto}
-.card-foot .stats{flex:1;min-width:0;margin-top:0}
-.stats{display:flex;gap:0;border-top:var(--border-w-hairline) solid var(--border-hairline);padding-top:16px;margin-top:auto}
 .stat{flex:1;min-width:0}
 .stat + .stat{border-left:var(--border-w-hairline) solid var(--border-hairline);padding-left:12px}
 .stat .k{display:block}
-.stat .v{font:var(--weight-semibold) 15px/1.2 var(--font-mono);color:var(--text-body);font-variant-numeric:tabular-nums;letter-spacing:var(--tracking-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:4px}
+.stat .v{font:var(--weight-semibold) 15px/1.2 var(--font-mono);color:var(--text-body);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:4px}
 
 /* ---------- tags (v3 core/Tag) ----------
    Printed labels, squared at 3px — chips are pressed, tags are not.
    min-height rather than height so a long grinder setting wraps
    inside the pill and grows the card. */
-.tag{
-  display:inline-flex;align-items:center;min-height:21px;max-width:100%;
-  padding:2px 7px;border-radius:var(--radius-xs);
-  font:var(--weight-medium) var(--text-eyebrow)/1.5 var(--font-mono);
-  letter-spacing:var(--tracking-mono);
-  background:var(--surface-sunken);color:var(--text-muted);
-  border:var(--border-w-hairline) solid transparent;
-}
 /* The method/style tag is the one that gets v3's pine tone. */
-.tag-accent{background:var(--surface-accent);color:var(--text-link);border-color:transparent}
-.tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
 
 /* Rating: five beans filled with roast, never stars. */
 .stars{display:inline-flex;gap:3px}
@@ -968,55 +696,14 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .detail{padding:0 0 60px}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-.detail-head{
-  /* Full-bleed out of .wrap's gutter — the masthead runs to the screen
-     edges while its contents stay on the page's measure. */
-  position:relative;overflow:hidden;
-  margin:0 calc(var(--gutter-screen) * -1);
-  padding:0 var(--gutter-screen);
-  background:var(--surface-inverse-deep);background-image:var(--texture-paper);
-  color:var(--text-on-inverse);
-}
 /* The bean, cropped by the masthead's edge. Watermark weight only — it is
    texture behind the title, never something to read, so it stays well
    under the kicker's contrast and never grows into the title's column. */
-.detail-mark{
-  position:absolute;right:-40px;top:4px;width:200px;height:200px;
-  opacity:.10;color:var(--sage-300);
-  fill:none;stroke:currentColor;stroke-width:1;
-  pointer-events:none;
-}
-@media(max-width:520px){ .detail-mark{width:164px;height:164px;right:-34px} }
-.detail-head-inner{padding:14px 0 34px;display:flex;flex-direction:column;gap:22px}
-.detail-nav{display:flex;align-items:center;gap:8px}
-.detail-nav-gap{flex:1}
-.navbtn{
-  width:var(--control-h-md);height:var(--control-h-md);border-radius:var(--radius-full);flex:none;
-  display:inline-flex;align-items:center;justify-content:center;
-  color:var(--text-on-inverse);border:var(--border-w-hairline) solid var(--border-inverse);
-  transition:var(--transition-control);
-}
-.navbtn:hover{background:rgba(246,241,232,.10)}
-.navbtn:active{transform:scale(var(--press-scale))}
-.navbtn .ico{width:20px;height:20px}
+@media(max-width:520px){ }
 /* On the masthead the bookmark reads paper until it is set, then roast —
    .fav's own ink-on-paper default would vanish against the pine. */
-.navbtn.fav{color:var(--text-on-inverse)}
-.navbtn.fav.on{color:var(--roast-300)}
-.navbtn.fav svg{width:20px;height:20px}
-.detail-title{display:flex;flex-direction:column;gap:9px;position:relative;max-width:min(100%, 30ch)}
-.detail-head h1{font:var(--weight-regular) clamp(28px,4.2vw,var(--text-display-2))/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-display);color:var(--text-on-inverse)}
-.detail-head .kicker{color:var(--sage-300)}
-.detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font:var(--type-body-sm);font-size:13px;color:var(--text-on-inverse-muted)}
-.detail-meta .dot{width:3px;height:3px;border-radius:var(--radius-full);background:currentColor;flex:none}
-.detail-meta .stars{color:var(--roast-300)}
 
 /* Lifted over the masthead's bottom edge. */
-.detail-sheet{
-  position:relative;margin:-20px calc(var(--gutter-screen) * -1) 0;
-  padding:24px var(--gutter-screen) 0;
-  background:var(--bg-app);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;
-}
 
 /* Anchors the overflow popover; .menu positions against it. */
 .detail-more{position:relative;display:inline-flex;flex:none}
@@ -1026,8 +713,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
    Pinned above the tab bar on a phone: mid-brew the one thing you want is
    never more than a thumb away, whatever you have scrolled to. */
 .detail-bar{display:flex;align-items:center;gap:10px;margin:30px 0 0;max-width:var(--page-max)}
-.detail-bar .action-timer{flex:1;min-height:var(--control-h-lg);border-radius:var(--radius-full)}
-.detail-bar .action-edit{width:var(--control-h-lg);height:var(--control-h-lg);flex:none}
 .detail-bar-note{flex:1;font:var(--type-caption);color:var(--text-muted)}
 @media(max-width:860px){
   .detail-bar{
@@ -1048,13 +733,10 @@ svg.ico-fill{fill:currentColor;stroke:none}
   overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
 }
 
-.detail-body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;padding-top:30px;align-items:start}
 @media(max-width:860px){
-  .detail-body{grid-template-columns:1fr;gap:32px}
   /* "The pour schedule is the payoff." Stacked, it sat ~370px below the
      fold behind six stat tiles and a seven-row reference list — all of it
      pre-brew material. Mid-brew the schedule leads; the reference follows. */
-  .detail-brew{order:-1}
 }
 
 .section-title{display:block;margin-bottom:14px}
@@ -1064,11 +746,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .spec dt{color:var(--text-muted);flex:none}
 .spec dd{margin:0;text-align:right;color:var(--text-title);font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:var(--tracking-mono)}
 
-.bigstats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--border-w-hairline);margin-bottom:30px;
-  background:var(--border-hairline);border:var(--border-w-hairline) solid var(--border-hairline);
-  border-radius:var(--radius-md);overflow:hidden;
-}
 .bigstat{background:var(--surface-card);background-image:var(--texture-paper);padding:14px 16px;animation:cardIn var(--dur-slow) var(--ease-out) both}
 .bigstat:nth-child(1){animation-delay:0s}
 .bigstat:nth-child(2){animation-delay:.04s}
@@ -1078,9 +755,9 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .bigstat:nth-child(6){animation-delay:.2s}
 .bigstat .k{display:block}
 /* Every measurement is mono in v3 — this is the "recipe numbers" role. */
-.bigstat .v{font:var(--weight-medium) 24px/1.05 var(--font-mono);margin-top:6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text-title)}
-.bigstat .v small{font:var(--weight-medium) 13px/1 var(--font-text);color:var(--text-muted);margin-left:4px;letter-spacing:var(--tracking-label)}
-@media(max-width:520px){ .bigstats{grid-template-columns:repeat(2,1fr)} }
+.bigstat .v{font:var(--weight-medium) 24px/1.05 var(--font-mono);margin-top:6px;font-variant-numeric:tabular-nums;color:var(--text-title)}
+.bigstat .v small{font:var(--weight-medium) 13px/1 var(--font-text);color:var(--text-muted);margin-left:4px}
+@media(max-width:520px){ }
 
 /* ---------- pouring steps (v3 recipe/StepList) ---------- */
 .timeline{position:relative;margin:0;padding:0 0 0 4px;list-style:none}
@@ -1120,7 +797,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
   border:var(--border-w-hairline) solid var(--border-hairline);
 }
 .block{margin-top:34px}
-.coffee-note{font:var(--weight-regular) 16px/1.5 var(--font-display);color:var(--text-muted);margin-top:10px;white-space:pre-wrap}
 
 /* ---------- modal / sheet ----------
    Scrim only, no blur. Mobile keeps the floating-with-margin
@@ -1161,8 +837,7 @@ svg.ico-fill{fill:currentColor;stroke:none}
   border-bottom:var(--border-w-hairline) solid var(--border-hairline);flex:none;
 }
 .sheet-head h2{
-  font:var(--weight-regular) 24px/var(--leading-snug) var(--font-display);
-  letter-spacing:var(--tracking-display);color:var(--text-title);
+  font:var(--weight-regular) 24px/var(--leading-snug) var(--font-display);color:var(--text-title);
 }
 @media(max-width:640px){
   .overlay{
@@ -1196,21 +871,15 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .page-inner{
   width:100%;max-width:720px;height:100%;
   display:flex;flex-direction:column;
-  background:var(--surface-card);background-image:var(--texture-paper);
-  border-left:var(--border-w-hairline) solid var(--border-hairline);
-  border-right:var(--border-w-hairline) solid var(--border-hairline);
 }
 .page-inner.narrow{max-width:560px}
 
 .page-head{
   flex:none;padding:14px var(--pad-sheet) 12px;
-  border-bottom:var(--border-w-hairline) solid var(--border-hairline);
-  background:var(--surface-card);
 }
 .page-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .page-head h2{
-  font:var(--weight-regular) 26px/var(--leading-snug) var(--font-display);
-  letter-spacing:var(--tracking-display);color:var(--text-title);
+  font:var(--weight-regular) 26px/var(--leading-snug) var(--font-display);color:var(--text-title);
 }
 
 /* The trail wraps rather than scrolls: knowing where you are matters more
@@ -1238,7 +907,7 @@ svg.ico-fill{fill:currentColor;stroke:none}
 }
 
 @media(max-width:640px){
-  .page-inner{max-width:none;border-left:0;border-right:0}
+  .page-inner{max-width:none}
   .page-head{padding:12px var(--pad-sheet) 10px}
   .page-head h2{font-size:22px}
   /* Actions span the width on a phone, and clear the home indicator. */
@@ -1258,13 +927,12 @@ svg.ico-fill{fill:currentColor;stroke:none}
   width:100%;max-width:360px;margin:auto;
   background:var(--surface-card);background-image:var(--texture-paper);
   border:var(--border-w-hairline) solid var(--border-hairline);
-  border-top:3px solid var(--state-error);
   border-radius:var(--radius-lg);box-shadow:var(--shadow-raised);
   padding:var(--pad-sheet);display:flex;flex-direction:column;gap:12px;
   max-height:100%;overflow-y:auto;
   animation:pop var(--dur-base) var(--ease-out) both;
 }
-.dialog h2{font:var(--weight-regular) 22px/var(--leading-snug) var(--font-display);letter-spacing:var(--tracking-display);color:var(--text-title)}
+.dialog h2{font:var(--weight-regular) 22px/var(--leading-snug) var(--font-display);color:var(--text-title)}
 .dialog-body{display:flex;flex-direction:column;gap:8px;font:var(--type-body-sm);color:var(--text-body)}
 .dialog-body p{margin:0}
 .dialog-foot{display:flex;justify-content:flex-end;gap:10px}
@@ -1280,7 +948,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
    so this covers the viewport edge-to-edge at every width. */
 .overlay.overlay-full{
   padding:0;align-items:stretch;justify-content:stretch;
-  background-color:var(--surface-card);background-image:var(--texture-paper);
   animation:fullIn var(--dur-sheet) var(--ease-settle) both;
 }
 @keyframes fullIn{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:none}}
@@ -1300,8 +967,8 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .field > label,.lbl{display:block;margin-bottom:6px}
 .inp{
   width:100%;min-height:var(--control-h-md);padding:0 14px;border-radius:var(--radius-md);
-  border:var(--border-w-hairline) solid var(--border-default);background:var(--surface-card);
-  outline:none;font:var(--type-body);color:var(--text-title);
+  border:var(--border-w-hairline) solid var(--border-default);
+  outline:none;font:var(--type-body);
   transition:var(--transition-control);
 }
 .inp:hover:not(:focus){border-color:var(--border-strong)}
@@ -1338,7 +1005,6 @@ svg.ico-fill{fill:currentColor;stroke:none}
 .scan-take input{width:17px;height:17px;accent-color:var(--action-primary);flex:none}
 .scan-take span{font:var(--type-label);letter-spacing:var(--tracking-label);color:var(--text-title)}
 .scan-why{margin-top:6px;color:var(--text-faint);font:var(--type-caption)}
-.scan-none{color:var(--text-muted);font:var(--type-body-sm);margin-bottom:6px}
 .scan-raw{margin-top:16px}
 .scan-raw summary{
   cursor:pointer;color:var(--text-muted);font:var(--type-body-sm);
@@ -1361,10 +1027,9 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
 .inp[inputmode="decimal"],.inp[inputmode="numeric"]{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:var(--tracking-mono)}
 .row{display:grid;gap:14px}
 .row-2{grid-template-columns:1fr 1fr}
-.row-3{grid-template-columns:repeat(3,1fr)}
 .row-4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:560px){
-  .row-3,.row-4{grid-template-columns:1fr 1fr}
+  .row-4{grid-template-columns:1fr 1fr}
   .row-2{grid-template-columns:1fr}
   /* Collapsed to one column the row is no longer grouping anything, so it
      stops adding its own gap on top of the field rhythm. */
@@ -1373,31 +1038,20 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
 }
 .with-add{display:flex;gap:8px;align-items:center}
 .with-add .inp{flex:1}
-.addbtn{
-  width:var(--control-h-md);height:var(--control-h-md);flex:none;border-radius:var(--radius-md);
-  border:var(--border-w-hairline) dashed var(--border-default);
-  color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;
+.addbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;
   transition:var(--transition-control);
 }
-.addbtn:hover{border-color:var(--action-primary);color:var(--action-primary);background:var(--surface-accent);border-style:solid}
+.addbtn:hover{border-color:var(--action-primary)}
 .hint{font:var(--weight-regular) var(--text-caption)/1.35 var(--font-text);color:var(--text-muted);margin-top:6px}
 .ratio-hint{font-family:var(--font-mono);font-weight:var(--weight-bold);color:var(--text-accent);font-variant-numeric:tabular-nums}
-.form-sep{height:1px;background:var(--border-hairline);margin:24px 0 20px}
 .form-sep-label{display:flex;align-items:center;gap:12px;margin:26px 0 16px}
 .form-sep-label::after{content:"";flex:1;height:1px;background:var(--border-hairline)}
 
 /* steps editor */
-.steprow{display:grid;grid-template-columns:78px minmax(0,1fr) 84px 34px;gap:8px;margin-bottom:8px;align-items:center}
-.steprow .inp{min-height:40px;font-size:14px;padding:0 10px}
 /* Ghost icon buttons — no border, no fill by default — are fully round
    in v3's IconButton spec; only a filled or outlined icon button gets
    radius-md instead. .iconbtn, .cardbtn and this share that shape. */
-.steprow .del{color:var(--text-muted);width:34px;height:40px;border-radius:var(--radius-full);display:inline-flex;align-items:center;justify-content:center;transition:var(--transition-control)}
-.steprow .del:hover{color:var(--state-error);background:var(--state-error-surface)}
-.steps-head{display:grid;grid-template-columns:78px minmax(0,1fr) 84px 34px;gap:8px;margin-bottom:6px}
 @media(max-width:560px){
-  .steprow,.steps-head{grid-template-columns:66px minmax(0,1fr) 68px 30px;gap:6px}
-  .steprow .del{width:30px}
 }
 .steps-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
@@ -1457,82 +1111,21 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
    every entry shouts has no leader. */
 .ranking{padding:26px 0 40px;display:flex;flex-direction:column}
 .ranking-head{margin-bottom:24px}
-.ranking-head h1{font:var(--weight-regular) clamp(28px,4.2vw,var(--text-display-2))/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-display)}
+.ranking-head h1{font:var(--weight-regular) clamp(28px,4.2vw,var(--text-display-2))/var(--leading-tight) var(--font-display)}
 .ranking-head p{margin-top:10px;color:var(--text-muted);font:var(--type-body-sm);max-width:44ch}
 
-.rank-podium{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
-.rank-top{
-  position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px;
-  background:var(--surface-inverse);background-image:var(--texture-paper);
-  border-radius:var(--radius-lg);color:var(--text-on-inverse);
-}
 /* First place gets the deepest ground and the mark; second and third step
    back a shade each, so the order reads before you read a number. */
-.rank-1{background:var(--pine-800)}
-.rank-2{background:var(--pine-700)}
-.rank-3{background:var(--pine-600)}
-.rank-mark{
-  position:absolute;right:-24px;top:-18px;width:120px;height:120px;
-  opacity:.12;color:var(--sage-300);fill:none;stroke:currentColor;stroke-width:1;pointer-events:none;
-}
-.rank-top .rank-no{
-  width:34px;height:34px;border-radius:var(--radius-full);flex:none;
-  display:flex;align-items:center;justify-content:center;
-  font:var(--weight-bold) 14px/1 var(--font-mono);
-  background:var(--accent-timer);color:var(--paper-000);
-}
-.rank-2 .rank-no{background:var(--roast-500)}
-.rank-3 .rank-no{background:var(--roast-300);color:var(--ink-900)}
-.rank-top .rank-info{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;position:relative}
-.rank-top .rank-nm{font:var(--weight-regular) 21px/1.15 var(--font-display);letter-spacing:var(--tracking-display)}
-.rank-top .rank-meta{font:var(--type-caption);color:var(--text-on-inverse-muted)}
-.rank-top .rank-score{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;position:relative}
-.rank-top .rank-v{font:var(--weight-bold) 20px/1 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--paper-000)}
-.rank-top .rank-k{font:var(--type-caption);font-size:11px;color:var(--text-on-inverse-muted);white-space:nowrap}
-
-.rank-list{display:flex;flex-direction:column;gap:8px}
-.rank-row{
-  display:flex;align-items:center;gap:12px;padding:13px 14px;
-  background:var(--surface-card);background-image:var(--texture-paper);
-  border:var(--border-w-hairline) solid var(--border-hairline);border-radius:var(--radius-md);
-}
-.rank-row .rank-no{
-  width:28px;height:28px;border-radius:var(--radius-full);flex:none;
-  display:flex;align-items:center;justify-content:center;
-  font:var(--weight-bold) 12px/1 var(--font-mono);
-  background:var(--surface-sunken);color:var(--text-body);
-}
-.rank-row .rank-info{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.rank-row .rank-nm{font:var(--type-body-sm);color:var(--text-title)}
-.rank-row .rank-meta{font:var(--type-caption);color:var(--text-muted)}
-.rank-row .rank-score{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
-.rank-row .rank-k{font:var(--weight-bold) var(--text-caption)/1 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-title)}
-.rank-foot{margin-top:26px;padding:14px 16px;background:var(--surface-sunken);border-radius:var(--radius-md);font:var(--type-body-sm);color:var(--text-muted)}
 
 /* Day one. The board is empty and says so, then offers the quickest way
    to put something on it. */
-.rank-empty{padding:34px 22px;border:var(--border-w-hairline) dashed var(--border-default);border-radius:var(--radius-lg);background:var(--surface-card);background-image:var(--texture-paper)}
-.rank-empty-beans{margin-bottom:14px}
-.rank-empty-beans .stars svg{width:24px;height:24px}
-.rank-starter{
-  display:flex;flex-direction:column;gap:14px;padding:16px;
-  background:var(--surface-card);background-image:var(--texture-paper);
-  border:var(--border-w-hairline) solid var(--border-hairline);border-radius:var(--radius-md);
-  box-shadow:var(--shadow-card);
-}
-.rank-starter-top{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-.rank-starter-nm{font:var(--weight-regular) 20px/1.2 var(--font-display);letter-spacing:var(--tracking-display);color:var(--text-title)}
-.rank-starter-nm:hover{color:var(--text-accent)}
-.rank-starter-meta{font:var(--type-caption);color:var(--text-muted)}
-.rank-rate{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:var(--border-w-hairline) dashed var(--border-default)}
-.rank-rate-k{flex:1;font:var(--type-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-faint)}
 
 /* ---------- library view ----------
    A destination reached from the nav, so it sits in the page like home
    and account do rather than covering them. */
 .library{padding:26px 0 40px;display:flex;flex-direction:column}
 .library-head{margin-bottom:22px}
-.library-head h1{font:var(--weight-regular) clamp(28px,4.2vw,var(--text-display-2))/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-display)}
+.library-head h1{font:var(--weight-regular) clamp(28px,4.2vw,var(--text-display-2))/var(--leading-tight) var(--font-display)}
 .library-head p{margin-top:10px;color:var(--text-muted);font:var(--type-body-sm);max-width:52ch}
 /* .search is written for the home filter bar's flex row; here it owns a
    full row of its own between the tabs and the list. */
@@ -1546,9 +1139,8 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
 /* v3's segmented Tabs track is squared (radius-md), with each tab a
    smaller radius-sm chip inside it — the 999px-round treatment is
    reserved for chips and the timer's start button, not this. */
-.tabs{display:flex;gap:4px;padding:4px;background:var(--surface-sunken);border-radius:var(--radius-md);margin-bottom:20px;overflow-x:auto}
-.tabs button{flex:1;min-width:max-content;height:34px;padding:0 14px;border-radius:var(--radius-sm);font:var(--type-label);letter-spacing:var(--tracking-label);color:var(--text-muted);white-space:nowrap;transition:var(--transition-control)}
-.tabs button.on{background:var(--action-primary);color:var(--action-primary-text)}
+.tabs{display:flex;gap:4px;padding:4px;margin-bottom:20px;overflow-x:auto}
+.tabs button{flex:1;min-width:max-content;height:34px;padding:0 14px;font:var(--type-label);letter-spacing:var(--tracking-label);color:var(--text-muted);white-space:nowrap;transition:var(--transition-control)}
 .list{display:flex;flex-direction:column;gap:8px}
 .list-item{
   display:flex;align-items:center;gap:12px;padding:12px 14px;
@@ -1574,7 +1166,6 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
 .tm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .tm-title{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
 .tm-title h2{margin:0;max-width:100%;font:var(--weight-medium) 14px/1.3 var(--font-text);letter-spacing:0;color:var(--text-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.timer-eyebrow{font:var(--weight-regular) 12px/1.4 var(--font-text);color:var(--text-muted)}
 .tm-circ{
   width:44px;height:44px;flex:none;border-radius:var(--radius-full);
   display:flex;align-items:center;justify-content:center;
@@ -1595,28 +1186,11 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
   font:var(--weight-thin) clamp(84px,30vw,132px)/1 var(--font-text);letter-spacing:-0.06em;
   color:var(--text-title);font-variant-numeric:tabular-nums;
 }
-.timer-total{font:var(--weight-regular) 14px/1.4 var(--font-text);color:var(--text-muted);margin-top:4px}
+.timer-total{margin-top:4px}
 .sheet-timer.is-done .timer-elapsed{color:var(--text-accent)}
 
-.tm-gauge{
-  margin-top:clamp(14px,3vh,26px);padding:18px 20px;border-radius:26px;
-  background:var(--surface-card);border:var(--border-w-hairline) solid var(--border-hairline);
-  display:flex;flex-direction:column;gap:12px;
-}
-.tm-gauge-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.tm-gauge-top .k{font:var(--weight-regular) 13px/1.3 var(--font-text);color:var(--text-muted)}
 .timer-poured{font:var(--weight-thin) 26px/1 var(--font-text);letter-spacing:-0.03em;color:var(--text-title);font-variant-numeric:tabular-nums}
 .timer-poured small{font:var(--weight-regular) 13px/1 var(--font-text);letter-spacing:0;color:var(--text-muted)}
-.tm-bar{position:relative;height:12px;border-radius:6px;background:var(--surface-sunken);overflow:hidden}
-.tm-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--text-accent)}
-.tm-tick{position:absolute;top:0;bottom:0;width:1px;background:var(--bg-app)}
-.tm-target{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text-title);transition:left var(--dur-base) var(--ease-out)}
-.tm-scale{position:relative;height:14px;font:var(--weight-regular) 11px/14px var(--font-text);color:var(--text-muted);font-variant-numeric:tabular-nums}
-.tm-scale span{position:absolute;top:0;white-space:nowrap}
-.tm-scale .lo{left:0}
-.tm-scale .hi{right:0}
-.tm-scale .hi.is-target{color:var(--text-title);font-weight:var(--weight-medium)}
-.tm-scale .tg{transform:translateX(-50%);color:var(--text-title);font-weight:var(--weight-medium);transition:left var(--dur-base) var(--ease-out)}
 
 .timer-now{
   margin-top:10px;padding:18px 20px;border-radius:26px;display:flex;flex-direction:column;gap:6px;
@@ -1687,19 +1261,14 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
 .overlay.overlay-full{background:var(--bg-app)}
 
 /* play button on library cards */
-.card-tools{display:flex;align-items:center;gap:6px;flex:none}
 /* Reach out to a 44px target without redrawing the glyph. Applied where a
    small mark sits inside a larger tap surface, so a near miss must not
    trigger the surface underneath. */
-.fav,.cardbtn,.iconbtn{position:relative}
-.fav::after,.cardbtn::after,.iconbtn::after{
+.fav,.iconbtn{position:relative}
+.fav::after,.iconbtn::after{
   content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:44px;height:44px;border-radius:var(--radius-full);
 }
-.cardbtn{width:30px;height:30px;border-radius:var(--radius-full);color:var(--text-faint);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:var(--transition-control)}
-.cardbtn:hover{background:var(--surface-accent);color:var(--action-primary)}
-.cardbtn:active{transform:scale(var(--press-scale))}
-.cardbtn .ico{width:16px;height:16px}
 
 /* ---------- toast ---------- */
 .toast{
@@ -1708,7 +1277,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
   border:var(--border-w-hairline) solid var(--pine-900);
   padding:12px 18px;border-radius:var(--radius-md);
   font:var(--type-body-sm);box-shadow:var(--shadow-raised);
-  animation:toastin var(--dur-base) var(--ease-out) both;max-width:88vw;text-align:center;
+  animation:toastin var(--dur-base) var(--ease-out) both;text-align:center;
 }
 @keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 .toast[hidden]{display:none}
@@ -1740,10 +1309,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
      than sitting in a row of controls, and a circle reads as a thing you
      can flick at rather than a control you aim for. */
   width:44px;height:44px;border-radius:var(--radius-full);
-  background:var(--surface-card);
-  border:var(--border-w-hairline) solid var(--border-default);color:var(--text-body);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:var(--shadow-raised);
   opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;
   transition:
     opacity var(--dur-slow) var(--ease-out),
@@ -1790,14 +1356,13 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
 .acc-email{font:var(--type-caption);color:var(--text-on-inverse-muted);word-break:break-all}
 .acc-group{display:flex;flex-direction:column;gap:8px}
 .acc-group .section-title{margin-bottom:2px}
-.segs{display:flex;gap:4px;padding:4px;background:var(--surface-sunken);border-radius:var(--radius-md)}
+.segs{display:flex;gap:4px;padding:4px}
 .seg{
-  flex:1;min-height:38px;border-radius:var(--radius-sm);
+  flex:1;min-height:38px;
   font:var(--type-label);letter-spacing:var(--tracking-label);color:var(--text-muted);
   transition:var(--transition-control);
 }
 .seg:hover{color:var(--text-title)}
-.seg.on{background:var(--action-primary);color:var(--action-primary-text)}
 .acc-row{
   display:flex;align-items:center;gap:12px;width:100%;min-height:var(--control-h-lg);padding:0 14px;
   background:var(--surface-card);border:var(--border-w-hairline) solid var(--border-hairline);
@@ -1824,47 +1389,13 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;
   min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
   animation:cardIn var(--dur-slow) var(--ease-out) both;
 }
-.gate-hero{
-  flex:1 1 auto;min-height:340px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-  padding:40px 32px;
-  background:var(--surface-inverse-deep);background-image:var(--texture-paper);
-}
 /* Drawn, not photographed: v3 is a line system throughout, and every
    coffee app already owns the stock photo of a cup on a table. */
-.gate-art{
-  width:min(210px,52vw);height:auto;color:var(--sage-300);
-  fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
-}
-.gate-steam{color:var(--pine-300);opacity:.55;stroke-width:1.2}
-.gate-wordmark{display:flex;align-items:center;gap:10px;color:var(--text-on-inverse)}
-.gate-wordmark .brand-mark{stroke:currentColor}
-.gate-wordmark .brand-text{font-size:23px;color:var(--text-on-inverse)}
-.gate-wordmark .brand-text em{color:var(--pine-300)}
 
-.gate-sheet{
-  position:relative;flex:none;margin-top:-28px;
-  padding:34px var(--gutter-screen) 40px;
-  background:var(--bg-app);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;
-  display:flex;flex-direction:column;gap:22px;
-}
-.gate-sheet h1{
-  font:var(--weight-regular) clamp(26px,5.4vw,32px)/1.14 var(--font-display);
-  letter-spacing:var(--tracking-display);text-wrap:pretty;
-}
 .gate-lede{margin-top:10px;color:var(--text-muted);font:var(--type-body)}
-.gate-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.gate-point{display:flex;align-items:flex-start;gap:11px;font:var(--type-body-sm);color:var(--text-body)}
-.gate-point .ico{width:17px;height:17px;color:var(--action-primary);flex:none;margin-top:2px}
-.gate-sheet .btn-google{min-height:var(--control-h-lg)}
 .gate-foot{font:var(--type-caption);color:var(--text-faint);text-align:center;max-width:46ch;margin:0 auto}
 
 @media(min-width:641px){
-  .gate-hero{min-height:0}
-  .gate-sheet{
-    max-width:560px;width:100%;margin:-28px auto 0;border-radius:var(--radius-sheet);
-    padding:34px 40px 40px;
-  }
 }
 
 /* Loading and the connection error keep the old quiet card — they are
@@ -1968,15 +1499,13 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 
 /* Labels: F4 has no tracked uppercase eyebrows. Small, sentence case,
    muted — the hierarchy comes from size and weight, not shouting. */
-.section-title,.lbl,.field > label,.detail-head .kicker,.steps-head span,
-.bigstat .k,.stat .k,.form-sep-label,.greet-day,.resume-kicker,.rs .k,
-.timer-eyebrow,.timer-total,.timer-readout .rk,.rank-rate-k,.menu-label{
+.section-title,.lbl,.field > label,.bigstat .k,.stat .k,.form-sep-label,.timer-eyebrow,.timer-total{
   font:var(--weight-medium) 13px/1.3 var(--font-text);
   letter-spacing:0;text-transform:none;color:var(--text-muted);
 }
 
 /* Display type: Albert Sans set large and light, tracked in. */
-.hero h1,.detail-head h1,.library-head h1,.ranking-head h1,.gate-sheet h1{
+.hero h1,.library-head h1,.ranking-head h1{
   font-weight:var(--weight-regular);letter-spacing:-0.035em;
 }
 .page-head h2,.dialog h2,.sheet-head h2{font-weight:var(--weight-regular);letter-spacing:-0.02em}
@@ -1984,8 +1513,8 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 /* Measurements: thin and oversized, never bold. */
 .bigstat .v{font-weight:var(--weight-thin);font-size:30px;letter-spacing:-0.04em}
 .bigstat .v small{font-weight:var(--weight-regular);letter-spacing:0}
-.rs .v,.stat .v,.rank-top .rank-v{font-weight:var(--weight-light);letter-spacing:-0.02em}
-.hero .count,.sechead-count{font-weight:var(--weight-medium)}
+.stat .v{font-weight:var(--weight-light);letter-spacing:-0.02em}
+.hero .count{font-weight:var(--weight-medium)}
 
 /* Buttons are pills. Weight drops to medium: on a dark ground semibold
    white text glows. */
@@ -1993,7 +1522,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 .btn-ghost{background:var(--surface-card);border-color:var(--border-default);color:var(--text-title)}
 .btn-ghost:hover{background:var(--surface-sunken);border-color:var(--border-strong)}
 .btn-quiet:hover{background:var(--surface-sunken)}
-.btn-accent,.btn-accent:hover{color:#FFFFFF}
 /* Google's own button reads as the light pill on the dark sheet. */
 .btn-google{background:#EDEBE7;color:#111010;border-color:#EDEBE7}
 .btn-google:hover{background:#FFFFFF;border-color:#FFFFFF}
@@ -2005,9 +1533,9 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 .search input{border-radius:var(--radius-full)}
 .combo-list,.menu{background:var(--surface-card);border-color:var(--border-default)}
 .combo-opt:hover,.combo-opt.on,.menu button:hover{background:var(--surface-sunken)}
-.tabs{background:var(--surface-card);border:var(--border-w-hairline) solid var(--border-hairline);border-radius:var(--radius-full)}
+.tabs{border-radius:var(--radius-full)}
 .tabs button{border-radius:var(--radius-full)}
-.segs{border-radius:var(--radius-full);background:var(--surface-card);border:var(--border-w-hairline) solid var(--border-hairline)}
+.segs{border-radius:var(--radius-full)}
 .seg{border-radius:var(--radius-full)}
 
 .brand-mark{stroke:var(--text-accent)}
@@ -2022,23 +1550,19 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   .appnav{
     left:50%;right:auto;bottom:max(18px, env(safe-area-inset-bottom));
     transform:translateX(-50%);
-    padding:6px;border:var(--border-w-hairline) solid #34312E;border-radius:var(--radius-full);
-    background:#252321;box-shadow:var(--shadow-raised);
+    padding:6px;border-radius:var(--radius-full);
   }
   .nav-items{gap:4px}
   .nav-item{
     flex:none;width:52px;height:52px;min-height:0;gap:0;
     border-radius:var(--radius-full);justify-content:center;align-items:center;
-    color:#EDEBE7;
   }
   .nav-item > span:not(.nav-add-mark){
     position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
     clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
   }
-  .nav-item.on{background:#EDEBE7;color:#111010}
-  .nav-add{background:var(--nav-add-bg);color:#FFFFFF}
-  .nav-add:active{background:var(--roast-700)}
-  .nav-add .nav-add-mark{
+    .nav-add{color:#FFFFFF}
+    .nav-add .nav-add-mark{
     width:auto;height:auto;margin:0;background:none;box-shadow:none;border-radius:0;color:inherit;
   }
   body{padding-bottom:calc(var(--nav-h, 96px) + 18px)}
@@ -2046,8 +1570,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 @media(min-width:861px){
   .appnav{background:var(--bg-app)}
   .nav-item.on{background:var(--surface-sunken);color:var(--text-title);font-weight:var(--weight-semibold)}
-  .nav-add{color:#FFFFFF}
-}
+  }
 @media(max-width:860px){ body.on-recipe .appnav{display:none} }
 
 /* ---------- liquid glass capsule ----------
@@ -2164,7 +1687,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   transition:var(--transition-control);
 }
 .ktab:hover{color:var(--text-title)}
-.ktab.on{background:var(--action-primary);color:var(--action-primary-text);font-weight:var(--weight-medium)}
 
 /* Carousel: bleeds to the screen edges and snaps a card at a time. */
 .carousel{
@@ -2182,22 +1704,17 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 .slide-link{position:absolute;inset:0;z-index:0;border-radius:inherit}
 .slide-body{
   position:relative;z-index:1;pointer-events:none;
-  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
-  min-height:270px;box-sizing:border-box;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;
 }
-.slide-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.slide-method{font:var(--weight-regular) 12px/1.2 var(--font-text);color:var(--text-muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slide-spark{display:block;width:100%;height:64px}
-.slide-spark .area{fill:rgba(200,74,22,.18)}
-.slide-spark .line{fill:none;stroke:var(--text-accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.slide-spark.is-empty{height:12px}
+.slide-top{display:flex;justify-content:space-between}
+.slide-method{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slide-name{display:flex;flex-direction:column;gap:3px}
 .slide-name .nm{font:var(--weight-regular) 24px/1.15 var(--font-display);letter-spacing:-0.025em;color:var(--text-title)}
 .slide-name .mt{font:var(--weight-regular) 13px/1.3 var(--font-text);color:var(--text-muted)}
 .slide-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .slide-nums{display:flex;gap:18px}
 .slide-nums span{display:flex;flex-direction:column}
-.slide-nums b{font:var(--weight-thin) 30px/1 var(--font-text);letter-spacing:-0.04em;color:var(--text-title);font-variant-numeric:tabular-nums}
+.slide-nums b{font:var(--weight-thin) 30px/1 var(--font-text);color:var(--text-title);font-variant-numeric:tabular-nums}
 .slide-nums i{font:var(--weight-regular) 12px/1.4 var(--font-text);font-style:normal;color:var(--text-muted)}
 .slide-brew{
   pointer-events:auto;flex:none;width:52px;height:52px;border-radius:var(--radius-full);
@@ -2251,24 +1768,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 /* Every recipe as a row: method monogram, name, method and roaster, the
    ratio (or shot time) set thin on the right. */
 .hrows{display:flex;flex-direction:column}
-.hrow{
-  display:flex;align-items:center;gap:12px;padding:12px 0;
-  border-bottom:var(--border-w-hairline) solid var(--border-hairline);color:var(--text-title);
-}
-.hrow:hover{color:var(--text-title)}
-.hrow:hover .hrow-chev{color:var(--text-title)}
-.hrow-mono{
-  width:42px;height:42px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;
-  background:var(--surface-card);border:var(--border-w-hairline) solid var(--border-hairline);
-  font:var(--weight-semibold) 12px/1 var(--font-text);color:var(--text-accent);
-}
-.hrow-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.hrow-txt .nm{font:var(--weight-medium) 16px/1.3 var(--font-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hrow-txt .mt{font:var(--weight-regular) 13px/1.3 var(--font-text);color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hrow-fav .ico{width:13px;height:13px;color:var(--accent-favorite);vertical-align:-1px}
-.hrow-side{flex:none;font:var(--weight-thin) 22px/1 var(--font-text);letter-spacing:-0.03em;color:var(--text-title);font-variant-numeric:tabular-nums}
-.hrow-chev{flex:none;color:var(--text-muted);display:flex}
-.hrow-chev .ico{width:16px;height:16px}
 
 /* ---------- recipe (F4) ----------
    One column, read top to bottom the way you brew: what it is, how much,
@@ -2295,8 +1794,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   font:var(--weight-regular) 12px/1.3 var(--font-text);color:var(--text-body);
 }
 .rd-name{margin:12px 0 0;font:var(--weight-regular) clamp(32px,6vw,44px)/1.05 var(--font-display);letter-spacing:-0.035em;color:var(--text-title)}
-.rd-sub{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px;font:var(--weight-regular) 14px/1.4 var(--font-text);color:var(--text-muted)}
-.rd-sub:empty{display:none}
 .rd-score .stars{color:var(--accent-favorite)}
 
 .rd-dose{
@@ -2363,7 +1860,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 
 /* The brew bar: one orange pill with the length of the brew and a play
    disc, the edit circle beside it. */
-.detail-bar.rd-bar{max-width:640px;margin:30px auto 0;gap:10px}
+.detail-bar.rd-bar{max-width:640px;margin:30px auto 0}
 .rd-brew{
   flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:58px;padding:0 8px 0 24px;border-radius:var(--radius-full);
@@ -2399,8 +1896,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 }
 .sheet-head .iconbtn:hover,.page-title-row .iconbtn:hover{background:var(--surface-sunken)}
 .sheet-head .iconbtn .ico,.page-title-row .iconbtn .ico{width:17px;height:17px}
-.gate-point .ico{color:var(--text-accent)}
-.gate-steam{color:var(--text-accent);opacity:.7}
 
 /* Back to top floats over the page beside the capsule, so it is the same
    glass (blur and rim only — too small for a bend to read). */
@@ -2416,7 +1911,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 @media (prefers-reduced-transparency:reduce){
   .back-to-top{background:#252321;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
-
 
 /* ---------- glass surfaces ----------
    The capsule's recipe, for anything else that floats: tint, blurred
@@ -2469,7 +1963,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 .ktabs,.tabs,.segs{position:relative}
 .ktab,.tabs button,.seg{position:relative;z-index:1}
 /* The lens carries the selection: the tab stays clear, its text lifts. */
-.ktab.on,.tabs button.on,.seg.on{background:transparent;color:var(--text-title);font-weight:var(--weight-medium)}
+.ktab.on,.tabs button.on,.seg.on{background:transparent;font-weight:var(--weight-medium)}
 
 /* Home's method tabs: a glass bar that sticks under the top edge, so the
    carousel and the list scroll beneath it. */
@@ -2521,9 +2015,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 
 .tm-circ.glass,.timer-side.glass,.timer-toggle.glass{position:relative}
 .tm-circ.glass:hover,.timer-side.glass:hover{background:radial-gradient(120% 70% at 30% -20%, rgba(255,255,255,.2), transparent 60%),var(--glass-tint)}
-.tm-gauge.glass,.timer-now.glass{position:relative;border:0}
-.tm-gauge .tm-bar{background:rgba(255,255,255,.08)}
-.tm-gauge .tm-tick{background:rgba(17,16,16,.6)}
+.timer-now.glass{position:relative;border:0}
 .timer-now.glass{--glass-tint:rgba(200,74,22,.22)}
 .glass-bend .timer-now.glass{--glass-tint:rgba(200,74,22,.18)}
 .sheet-timer.is-done .timer-now.glass{--glass-tint:rgba(30,28,26,.38)}
@@ -2534,29 +2026,17 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 .glass-bend .timer-toggle.glass{--glass-tint:rgba(200,74,22,.80)}
 .timer-toggle.glass:hover{--glass-tint:rgba(163,58,14,.9)}
 
-
 /* ---------- home cards as glass ----------
    Warm light behind the carousel, so the glass cards have something to
    hold; the stats are coffee, water and the grind you set. */
 .home{position:relative;isolation:isolate}
-.slide-stats{display:flex;flex-direction:column;gap:10px;min-width:0}
+.slide-stats{display:flex;flex-direction:column;min-width:0}
 .slide-grind{display:flex;align-items:center;gap:7px;min-width:0;font:var(--weight-regular) 13px/1.3 var(--font-text);color:var(--text-body)}
 .slide-grind .ico{width:15px;height:15px;flex:none;color:var(--text-accent)}
 .slide-grind span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.hspecs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.hspec{
-  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--radius-full);
-  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
-  font:var(--weight-regular) 12px/1.3 var(--font-text);color:var(--text-muted);white-space:nowrap;
-}
-.hspec b{font-weight:var(--weight-medium);color:var(--text-title)}
-.hspec .ico{width:12px;height:12px;color:var(--text-accent)}
-.hspec-grind{color:var(--text-body);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-
 /* Selected tab: the same as the menu — glass lens, orange label. */
 .ktab.on,.tabs button.on,.seg.on{color:var(--text-accent)}
-
 
 /* ---------- form pages: glass controls ----------
    The same flat page as home, with the actions floating over the form in
@@ -2624,7 +2104,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   --amber-600:#9A6510;
   --red-600:#B42318;
   --blue-600:#2F6A8C;
-
   --bg-app:#F4F2EE;
   --surface-card:#FFFFFF;
   --surface-sunken:#EFECE6;
@@ -2633,7 +2112,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   --surface-accent:rgba(200,74,22,.10);
   --surface-warm:#EFECE6;
   --surface-scrim:rgba(26,24,22,.35);
-
   --text-title:#1A1816;
   --text-body:#3F3B36;
   --text-muted:#6B675F;
@@ -2643,13 +2121,11 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   --text-accent:#B23F0F;
   --text-link:#B23F0F;
   --text-link-hover:#8F300A;
-
   --border-hairline:#E4E0D9;
   --border-default:#D9D4CC;
   --border-strong:#BDB7AE;
   --border-inverse:#E4E0D9;
   --border-focus:#C84A16;
-
   --action-primary:#1A1816;
   --action-primary-hover:#000000;
   --action-primary-press:#3F3B36;
@@ -2657,15 +2133,12 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   --action-secondary-border:#D9D4CC;
   --action-disabled:#EFECE6;
   --action-disabled-text:#A39F99;
-
   --accent-star:#C84A16;
   --accent-star-empty:#D9D4CC;
   --accent-favorite:#C84A16;
-
   --state-success:#2F7D4F;
   --state-error:#B42318;
   --state-error-surface:rgba(180,35,24,.08);
-
   --shadow-card:0 1px 2px rgba(26,24,22,.06);
   --shadow-raised:0 18px 36px -16px rgba(26,24,22,.28);
   --shadow-sheet:0 -14px 40px rgba(26,24,22,.18);
@@ -2676,7 +2149,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 [data-theme="light"] .btn-google:hover{background:#000000;border-color:#000000}
 [data-theme="light"] .carousel-dots .dot{background:#CFCAC2}
 [data-theme="light"] .slide{box-shadow:0 14px 30px -22px rgba(26,24,22,.3)}
-[data-theme="light"] .hspec{background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(26,24,22,.08)}
 [data-theme="light"] .rd-dose{box-shadow:0 14px 30px -22px rgba(26,24,22,.3)}
 [data-theme="light"] .rd-step-btn{background:#F7F5F1}
 [data-theme="light"] .rd-step-btn:hover{background:#EFECE6}
@@ -2731,9 +2203,6 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(26,24,22,.06);
 }
 /* Timer: white glass controls and gauge, a pale orange pour card. */
-[data-theme="light"] .tm-gauge .tm-bar{background:rgba(26,24,22,.07)}
-[data-theme="light"] .tm-gauge .tm-tick{background:rgba(255,255,255,.95)}
-[data-theme="light"] .tm-fill{background:#E07A3E}
 [data-theme="light"] .tm-ring .ttrack{stroke:#E4E0D9}
 [data-theme="light"] .tm-ring .tprog{stroke:#C84A16}
 [data-theme="light"] .timer-now.glass,
@@ -2762,7 +2231,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 }
 .hcard:hover{color:var(--text-title);border-color:var(--border-default)}
 .hcard:active{transform:scale(var(--press-scale-card))}
-.hc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hc-top{display:flex;justify-content:space-between;gap:10px}
 .hc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hc-txt .nm{font:var(--weight-medium) 17px/1.3 var(--font-text)}
 .hc-txt .mt{font:var(--weight-regular) 13px/1.35 var(--font-text);color:var(--text-muted)}
@@ -2878,7 +2347,7 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
 /* Brew complete: a steaming cup and the cup score in beans. */
 .tm-done-cup,.tm-rate{display:none}
 .sheet-timer.is-done .timer-now{align-items:center;text-align:center}
-.sheet-timer.is-done .tm-done-cup{display:block;width:72px;height:64px}
+.sheet-timer.is-done .tm-done-cup{display:block}
 .tm-done-cup svg{width:100%;height:100%}
 .dc-steam{stroke:#C9A27A;stroke-width:1.6;opacity:.7}
 .dc-cup{stroke:var(--text-title);stroke-width:1.6}
@@ -2898,12 +2367,10 @@ html[data-nav="pop"]::view-transition-old(detailbar){animation:navToRight 380ms 
    inset it from the rounded edge like the pill's own label. */
 .rd-bar .detail-bar-note{padding:0 10px 0 18px;font:var(--weight-regular) 13px/1.4 var(--font-text);color:var(--text-body)}
 
-
 /* Timer controls float in a glass capsule over the bottom of the screen,
    like the menu; the screen's content scrolls clear of it. */
 .sheet-timer{position:relative}
-.sheet-timer .timer-foot.glass{
-  position:absolute;left:50%;bottom:max(18px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
+.sheet-timer .timer-foot.glass{left:50%;bottom:max(18px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
   padding:8px 10px;gap:14px;border-radius:var(--radius-full);
 }
 .sheet-timer .timer-body{padding-bottom:132px}
@@ -2982,7 +2449,7 @@ a.rk-row:hover{color:var(--text-title);background:var(--surface-sunken)}
 
 /* ---------- sign-in: the bag label ---------- */
 .login{background:var(--bg-app)}
-.login-hero{flex:1 1 auto;min-height:380px;display:flex;align-items:center;justify-content:center;padding:48px 24px 24px}
+.login-hero{flex:1 1 auto;display:flex;align-items:center;justify-content:center}
 .login-label{
   position:relative;width:min(250px,68vw);padding:26px 22px 20px;border-radius:6px 6px 26px 26px;
   background:#E9DFCF;color:#2A1E14;transform:rotate(-3deg);
@@ -3013,7 +2480,7 @@ a.rk-row:hover{color:var(--text-title);background:var(--surface-sunken)}
 [data-theme="light"] .login-label{box-shadow:0 30px 60px -30px rgba(26,24,22,.45),inset 0 0 0 1px rgba(42,30,20,.06)}
 @media(min-width:861px){
   .login{flex-direction:row;align-items:center;justify-content:center;gap:64px;padding:0 48px}
-  .login-hero{flex:0 0 auto;min-height:0;padding:0}
+  .login-hero{flex:0 0 auto}
   .login-label{width:300px}
   .login-sheet{margin:0;padding:0}
 }
@@ -3070,7 +2537,6 @@ body:has(.gate-screen){padding-bottom:0}
 /* Confirmation dialogs: no red rule across the top — the red Delete /
    Leave button already says this one bites. */
 .dialog{border-top:var(--border-w-hairline) solid var(--border-hairline)}
-
 
 /* ---------- timer: the brew drawing ----------
    One canvas, drawn by app.js from the brew model; it keeps the cone's
@@ -3460,7 +2926,7 @@ body:has(.gate-screen){padding-bottom:0}
    tapped — the step rows and the filter dropdowns' search were 14px. On a
    phone every text box is 16px, so tapping one never zooms. */
 @media(max-width:640px){
-  .steprow .inp,.stepbuild .inp,.combo-input{font-size:16px}
+  .stepbuild .inp,.combo-input{font-size:16px}
 }
 /* Form pages: a focused field scrolls up clear of the floating Cancel /
    Save bar, which itself rides above the keyboard (--kb). */
@@ -3566,7 +3032,6 @@ body:has(.gate-screen){padding-bottom:0}
 .om-chip:hover{color:var(--text-title)}
 .om-chip.sel{background:var(--surface-accent);color:var(--text-accent)}
 .om-chip.sel b{color:var(--text-accent)}
-
 
 /* ---------- loading: skeletons ----------
    The shape of what is coming, in sunken blocks with a slow sheen. */
